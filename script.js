@@ -1,482 +1,161 @@
-/**
- * VEHICARE — Multi-Vehicle Diagnostics, Maintenance & Garage Intelligence
- * Production Vanilla JavaScript (ES6+)
- *
- * Modules:
- * 1. Global Application Configuration (Centralized APK Release URL)
- * 2. Theme Controller (Dark Obsidian & Light Architectural Daylight)
- * 3. Mobile-First Navigation Drawer & Focus Management
- * 4. IntersectionObserver Active Navigation Highlighting (ScrollSpy)
- * 5. Scroll Reveal System (Apple-inspired subtle fade-and-rise)
- * 6. Accessible App Walkthrough (WAI-ARIA Tablist, 300ms Crossfade) & Lightbox
- * 7. Gemini AI Diagnostics Configuration Modal
- * 8. APK Download Modal Controller
- * 9. Accessible Contact Form with Inline Field Validation & FormSubmit Dispatch
- * 10. Utilities (Back-to-Top & Copyright Year)
- */
-
 'use strict';
 
-/* ==========================================================================
-   1. Centralized Application Configuration
-   ========================================================================== */
 const APP_CONFIG = {
-  apkDownloadUrl: "https://github.com/andweigo/VehiCare/releases/latest/download/app-release.apk",
-  githubReleasesUrl: "https://github.com/andweigo/VehiCare/releases/latest",
-  githubRepoUrl: "https://github.com/andweigo/VehiCare",
-  appVersion: "v1.0.0",
-  releaseStatus: "Official Release v1.0.0 (Verified APK)",
-  targetPlatform: "Android 8.0 (Oreo) or higher",
-  apkSize: "136.3 MB",
-  defaultGeminiApiKey: ""
+  apkDownloadUrl: 'https://github.com/andweigo/VehiCare/releases/latest/download/app-release.apk',
+  appVersion: 'v1.0.0'
 };
 
-/* ==========================================================================
-   2. DOM Ready Initialization
-   ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeSwitcher();
   initMobileDrawer();
   initScrollSpy();
   initScrollReveal();
-  initExperienceWalkthrough();
-  initGeminiConfigModal();
-  initDownloadHandlers();
-  initPricingSelection();
+  initLightbox();
+  initDownloadModal();
   initContactForm();
-  initUtilities();
+  initTopicPile();
+  initCopyrightYear();
 });
 
-/* ==========================================================================
-   3. Theme Controller (Dark & Light Mode)
-   ========================================================================== */
-function initThemeSwitcher() {
-  const toggleBtn = document.getElementById('themeToggleBtn');
-  const metaTheme = document.getElementById('metaThemeColor');
-
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#0A0A0A');
-    }
-    if (toggleBtn) {
-      toggleBtn.setAttribute(
-        'aria-label',
-        theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
-      );
-    }
-    try {
-      localStorage.setItem('vehicare_theme', theme);
-    } catch (e) {
-      // Ignore storage errors in private browsing
-    }
-  }
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-  }
-}
-
-/* ==========================================================================
-   4. Mobile-First Navigation Drawer
-   ========================================================================== */
 function initMobileDrawer() {
   const menuBtn = document.getElementById('menuBtn');
   const drawer = document.getElementById('mobileDrawer');
   const backdrop = document.getElementById('navBackdrop');
   const closeBtn = document.getElementById('drawerCloseBtn');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
-
+  const links = document.querySelectorAll('.drawer-link');
   if (!menuBtn || !drawer || !backdrop) return;
 
-  function setDrawerState(open) {
-    if (open) {
-      drawer.classList.add('active');
-      backdrop.classList.add('active');
-      document.body.classList.add('drawer-open');
-      menuBtn.setAttribute('aria-expanded', 'true');
-      drawer.setAttribute('aria-hidden', 'false');
-      if (closeBtn) closeBtn.focus();
-    } else {
-      drawer.classList.remove('active');
-      backdrop.classList.remove('active');
-      document.body.classList.remove('drawer-open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      drawer.setAttribute('aria-hidden', 'true');
-    }
+  function setDrawer(open) {
+    drawer.classList.toggle('active', open);
+    backdrop.classList.toggle('active', open);
+    document.body.classList.toggle('drawer-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
+    if (open && closeBtn) closeBtn.focus();
   }
 
-  menuBtn.addEventListener('click', () => {
-    const isOpen = drawer.classList.contains('active');
-    setDrawerState(!isOpen);
-  });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => setDrawerState(false));
-  }
-
-  backdrop.addEventListener('click', () => setDrawerState(false));
-
-  drawerLinks.forEach(link => {
-    link.addEventListener('click', () => setDrawerState(false));
-  });
-
+  menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('active')));
+  if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+  backdrop.addEventListener('click', () => setDrawer(false));
+  links.forEach(l => l.addEventListener('click', () => setDrawer(false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('active')) {
-      setDrawerState(false);
+      setDrawer(false);
       menuBtn.focus();
     }
   });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1024 && drawer.classList.contains('active')) {
-      setDrawerState(false);
-    }
-  }, { passive: true });
 }
 
-/* ==========================================================================
-   5. Scroll Spy (Active Navigation Highlighting)
-   ========================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
-  const desktopNavLinks = document.querySelectorAll('.desktop-nav a');
-
+  const navLinks = document.querySelectorAll('.header-nav a');
   if (!('IntersectionObserver' in window) || sections.length === 0) return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        desktopNavLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
+      if (!entry.isIntersecting) return;
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
     });
-  }, {
-    root: null,
-    rootMargin: '-25% 0px -65% 0px',
-    threshold: 0
-  });
+  }, { rootMargin: '-25% 0px -65% 0px' });
 
   sections.forEach(sec => observer.observe(sec));
 }
 
-/* ==========================================================================
-   6. Scroll Reveal System (Apple-Inspired Subtle Rise & Fade)
-   ========================================================================== */
 function initScrollReveal() {
-  const reveals = document.querySelectorAll('.reveal-on-scroll');
-  if (reveals.length === 0) return;
+  const els = document.querySelectorAll('.reveal');
+  if (els.length === 0) return;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    reveals.forEach(el => el.classList.add('revealed'));
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('visible'));
     return;
   }
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        obs.unobserve(entry.target); // Animate once
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
       }
     });
-  }, {
-    root: null,
-    rootMargin: '0px 0px -40px 0px',
-    threshold: 0.12
-  });
+  }, { threshold: 0.08 });
 
-  reveals.forEach(el => observer.observe(el));
+  els.forEach(el => observer.observe(el));
 }
 
-/* ==========================================================================
-   7. Accessible App Walkthrough & Lightbox Zoom (300ms Crossfade)
-   ========================================================================== */
-function initExperienceWalkthrough() {
-  const tabs = Array.from(document.querySelectorAll('.walkthrough-item'));
-  const stagePanel = document.getElementById('walkthroughStagePanel');
-  const stageImg = document.getElementById('stageImage');
-  const stageCaption = document.getElementById('stageCaption');
-  const walkthroughFrame = document.getElementById('walkthroughFrame');
-
+function initLightbox() {
   const lightbox = document.getElementById('lightboxModal');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxClose = document.getElementById('lightboxClose');
+  const img = document.getElementById('lightboxImg');
+  const caption = document.getElementById('lightboxCaption');
+  const closeBtn = document.getElementById('lightboxClose');
+  const heroFrame = document.getElementById('heroMockupFrame');
+  const zoomables = document.querySelectorAll('.js-zoom-trigger');
 
-  const screens = {
-    "01": {
-      src: "assets/screenshots/mockup-maintenance.png",
-      label: "Screen 01 • Maintenance & Health Score",
-      caption: "Maintenance Center on a 2021 Trek Marlin 7: 94% optimal health, 4 items due soon, and direct inspection guides."
-    },
-    "02": {
-      src: "assets/screenshots/mockup-ai-consultation.png",
-      label: "Screen 02 • Contextual AI Consultation",
-      caption: "VehiCare AI Chat Assistant: Conversational mechanical intake and symptom analysis tailored specifically to Trek Marlin 7."
-    },
-    "03": {
-      src: "assets/screenshots/mockup-home.png",
-      label: "Screen 03 • Home Command Dashboard",
-      caption: "Home Command Dashboard: Real-time 94% diagnostic condition gauge, active Trek Marlin 7 profile, and instant diagnosis entry."
-    },
-    "04": {
-      src: "assets/screenshots/mockup-profile.png",
-      label: "Screen 04 • My Garage & Profile (4/5 Vehicles)",
-      caption: "User Profile & Garage Hub: Active Premium Plan with 5-vehicle capacity, account security, and dark mode interface settings."
-    },
-    "05": {
-      src: "assets/screenshots/mockup-notifications.png",
-      label: "Screen 05 • Diagnostic Alerts & Notifications",
-      caption: "Activity & Notification Center: Prioritized high-severity diagnostic alerts, inspection reminders, and category filtering."
-    }
-  };
+  if (!lightbox || !img) return;
+  let lastTrigger = null;
 
-  let activeKey = "01";
-  let lastTriggerEl = null;
-
-  function activateScreenTab(targetTab, focusTab = false) {
-    if (!targetTab || !stageImg) return;
-    const key = targetTab.getAttribute('data-screen');
-    const data = screens[key];
-    if (!data) return;
-
-    tabs.forEach(tab => {
-      const isSelected = tab === targetTab;
-      tab.classList.toggle('active', isSelected);
-      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-    });
-
-    activeKey = key;
-
-    // Smooth Crossfade: 140ms fade out, swap src, fade back in
-    stageImg.style.opacity = '0';
-    setTimeout(() => {
-      stageImg.src = data.src;
-      stageImg.alt = data.caption;
-      if (stageCaption) stageCaption.textContent = data.caption;
-      stageImg.style.opacity = '1';
-    }, 140);
-
-    if (stagePanel && targetTab.id) {
-      stagePanel.setAttribute('aria-labelledby', targetTab.id);
-    }
-    if (focusTab) {
-      targetTab.focus();
-    }
-  }
-
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => activateScreenTab(tab, false));
-
-    tab.addEventListener('keydown', (e) => {
-      let nextIdx = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-        nextIdx = (idx + 1) % tabs.length;
-      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-        nextIdx = (idx - 1 + tabs.length) % tabs.length;
-      } else if (e.key === 'Home') {
-        nextIdx = 0;
-      } else if (e.key === 'End') {
-        nextIdx = tabs.length - 1;
-      }
-
-      if (nextIdx !== null) {
-        e.preventDefault();
-        activateScreenTab(tabs[nextIdx], true);
-      }
-    });
-  });
-
-  function openLightbox(src, caption, triggerEl) {
-    if (!lightbox || !lightboxImg) return;
-    lastTriggerEl = triggerEl || document.activeElement;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption;
-    if (lightboxCaption) lightboxCaption.textContent = caption;
+  function open(src, text, trigger) {
+    lastTrigger = trigger || document.activeElement;
+    img.src = src;
+    img.alt = text;
+    if (caption) caption.textContent = text;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('drawer-open');
-    if (lightboxClose) lightboxClose.focus();
+    if (closeBtn) closeBtn.focus();
   }
 
-  function closeLightbox() {
-    if (!lightbox) return;
+  function close() {
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('drawer-open');
-    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus();
-    }
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
-  function bindZoomableFrame(el, getPayload) {
-    if (!el) return;
-    el.addEventListener('click', () => {
-      const payload = getPayload();
-      if (payload) openLightbox(payload.src, payload.caption, el);
+  if (heroFrame) {
+    const triggerHero = () => open(
+      'assets/screenshots/mockup-home.png',
+      'VehiCare Home Dashboard — live vehicle health gauge and instant diagnostic start',
+      heroFrame
+    );
+    heroFrame.addEventListener('click', triggerHero);
+    heroFrame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerHero(); }
     });
+  }
+
+  zoomables.forEach(el => {
+    const trigger = () => {
+      const src = el.getAttribute('data-src');
+      const cap = el.getAttribute('data-caption') || '';
+      if (src) open(src, cap, el);
+    };
+    el.addEventListener('click', trigger);
     el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const payload = getPayload();
-        if (payload) openLightbox(payload.src, payload.caption, el);
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); }
     });
-  }
+  });
 
-  bindZoomableFrame(walkthroughFrame, () => screens[activeKey]);
-  bindZoomableFrame(document.getElementById('heroMockupFrame'), () => ({
-    src: 'assets/screenshots/mockup-trio-showcase.png',
-    caption: 'VehiCare 3-Device Perspective Showcase: AI Consultation on Trek Marlin 7, History Log, and Multi-Vehicle Garage'
-  }));
-  bindZoomableFrame(document.getElementById('ecosystemFrame'), () => ({
-    src: 'assets/screenshots/mockup-duo-hero.png',
-    caption: 'VehiCare Dual-Screen System: Home Diagnostic Condition (94% Health) & Model-Specific AI Consultation'
-  }));
-
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-      closeLightbox();
-    }
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) close();
   });
 }
 
-/* ==========================================================================
-   8. Gemini AI Diagnostics Configuration Modal
-   ========================================================================== */
-function initGeminiConfigModal() {
-  const modal = document.getElementById('geminiConfigModal');
-  const openBtn = document.getElementById('geminiConfigOpenBtn');
-  const closeBtn = document.getElementById('geminiConfigClose');
-  const saveBtn = document.getElementById('geminiConfigSaveBtn');
-  const testBtn = document.getElementById('geminiConfigTestBtn');
-  const keyInput = document.getElementById('geminiApiKeyInput');
-  const statusText = document.getElementById('geminiStatusText');
-
-  if (!modal) return;
-
-  function updateStatusDisplay() {
-    let savedKey = '';
-    try {
-      savedKey = localStorage.getItem('vehicare_gemini_api_key') || '';
-    } catch (e) {}
-
-    if (keyInput) {
-      keyInput.value = savedKey;
-    }
-
-    if (statusText) {
-      if (savedKey) {
-        const masked = savedKey.slice(0, 6) + '...' + savedKey.slice(-4);
-        statusText.textContent = `Custom key active (${masked})`;
-      } else {
-        statusText.textContent = 'Default engine ready (Gemini 2.5 Flash)';
-      }
-    }
-  }
-
-  function openModal() {
-    updateStatusDisplay();
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('drawer-open');
-    if (keyInput) keyInput.focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('drawer-open');
-    if (openBtn) openBtn.focus();
-  }
-
-  if (openBtn) openBtn.addEventListener('click', openModal);
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) {
-      closeModal();
-    }
-  });
-
-  if (saveBtn) {
-    saveBtn.addEventListener('click', () => {
-      const val = keyInput ? keyInput.value.trim() : '';
-      try {
-        if (val) {
-          localStorage.setItem('vehicare_gemini_api_key', val);
-          if (statusText) statusText.textContent = 'Custom key saved successfully!';
-        } else {
-          localStorage.removeItem('vehicare_gemini_api_key');
-          if (statusText) statusText.textContent = 'Key cleared (Using default engine)';
-        }
-      } catch (e) {
-        if (statusText) statusText.textContent = 'Storage unavailable in private mode';
-      }
-      setTimeout(updateStatusDisplay, 1500);
-    });
-  }
-
-  if (testBtn) {
-    testBtn.addEventListener('click', () => {
-      const val = keyInput ? keyInput.value.trim() : '';
-      if (!val) {
-        if (statusText) statusText.textContent = 'Enter an API key first before testing.';
-        return;
-      }
-      if (val.length < 20 || !val.startsWith('AIzaSy')) {
-        if (statusText) statusText.textContent = 'Key format appears unusual (expected AIzaSy...)';
-      } else {
-        if (statusText) statusText.textContent = 'Valid Gemini API key syntax confirmed.';
-      }
-    });
-  }
-
-  updateStatusDisplay();
-}
-
-/* ==========================================================================
-   9. APK Download Modal Controller
-   ========================================================================== */
-function initDownloadHandlers() {
-  const downloadTriggers = document.querySelectorAll('.js-download-trigger');
+function initDownloadModal() {
+  const triggers = document.querySelectorAll('.js-download-trigger');
   const modal = document.getElementById('downloadModal');
   const closeBtn = document.getElementById('downloadClose');
   const dismissBtn = document.getElementById('downloadDismissBtn');
   const directApkBtn = document.getElementById('directApkBtn');
 
+  if (!modal) return;
+  if (directApkBtn) directApkBtn.href = APP_CONFIG.apkDownloadUrl;
   let lastTrigger = null;
 
-  if (directApkBtn && APP_CONFIG.apkDownloadUrl) {
-    directApkBtn.href = APP_CONFIG.apkDownloadUrl;
-  }
-
-  function openModal(trigger) {
-    if (!modal) return;
+  function open(trigger) {
     lastTrigger = trigger || document.activeElement;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -484,254 +163,558 @@ function initDownloadHandlers() {
     if (directApkBtn) directApkBtn.focus();
   }
 
-  function closeModal() {
-    if (!modal) return;
+  function close() {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('drawer-open');
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
-      lastTrigger.focus();
-    }
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
-  downloadTriggers.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(btn);
-    });
-  });
-
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
-
+  triggers.forEach(btn => btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    open(btn);
+  }));
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (dismissBtn) dismissBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
-      closeModal();
-    }
+    if (e.key === 'Escape' && modal.classList.contains('open')) close();
   });
 }
 
-/* ==========================================================================
-   10. Accessible Contact Form (Inline Validation + FormSubmit Dispatch)
-   ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   const banner = document.getElementById('contactFeedbackBanner');
   const submitBtn = document.getElementById('contactSubmitBtn');
-
   if (!form) return;
 
   const fields = {
     name: {
       input: document.getElementById('contactName'),
       error: document.getElementById('contactNameError'),
-      validate: (val) => val.trim().length >= 2 ? '' : 'Please enter your name (at least 2 characters).'
+      validate: (v) => v.trim().length >= 2 ? '' : 'Please enter your name.'
     },
     email: {
       input: document.getElementById('contactEmail'),
       error: document.getElementById('contactEmailError'),
-      validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) ? '' : 'Please enter a valid email address (e.g., alex@example.com).'
+      validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email.'
     },
     vehicle: {
       input: document.getElementById('contactVehicle'),
       error: document.getElementById('contactVehicleError'),
-      validate: (val) => val !== '' ? '' : 'Please select your primary vehicle category.'
+      validate: (v) => v ? '' : 'Please select a vehicle type.'
     },
     msg: {
       input: document.getElementById('contactMsg'),
       error: document.getElementById('contactMsgError'),
-      validate: (val) => val.trim().length >= 10 ? '' : 'Please include a message of at least 10 characters.'
+      validate: (v) => v.trim().length >= 10 ? '' : 'Please enter at least 10 characters.'
     }
   };
 
   Object.values(fields).forEach(({ input, error, validate }) => {
     if (!input) return;
-    const clearFieldError = () => {
-      if (input.getAttribute('aria-invalid') === 'true') {
-        const msg = validate(input.value);
-        if (!msg) {
-          input.removeAttribute('aria-invalid');
-          if (error) error.textContent = '';
-        }
+    const clear = () => {
+      if (input.getAttribute('aria-invalid') === 'true' && !validate(input.value)) {
+        input.removeAttribute('aria-invalid');
+        if (error) error.textContent = '';
       }
     };
-    input.addEventListener('input', clearFieldError);
-    input.addEventListener('change', clearFieldError);
+    input.addEventListener('input', clear);
+    input.addEventListener('change', clear);
   });
-
-  function showBanner(html, type) {
-    if (!banner) return;
-    banner.innerHTML = html;
-    banner.className = `form-banner ${type}`;
-    banner.hidden = false;
-  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (banner) banner.hidden = true;
 
-    let firstInvalidInput = null;
-
+    let firstInvalid = null;
     Object.values(fields).forEach(({ input, error, validate }) => {
       if (!input) return;
-      const errMsg = validate(input.value);
-      if (errMsg) {
+      const err = validate(input.value);
+      if (err) {
         input.setAttribute('aria-invalid', 'true');
-        if (error) error.textContent = errMsg;
-        if (!firstInvalidInput) firstInvalidInput = input;
+        if (error) error.textContent = err;
+        if (!firstInvalid) firstInvalid = input;
       } else {
         input.removeAttribute('aria-invalid');
         if (error) error.textContent = '';
       }
     });
 
-    if (firstInvalidInput) {
-      firstInvalidInput.focus();
-      return;
-    }
+    if (firstInvalid) { firstInvalid.focus(); return; }
 
     const nameVal = fields.name.input.value.trim();
     const emailVal = fields.email.input.value.trim();
-    const vehicleSelect = fields.vehicle.input;
-    const vehicleText = vehicleSelect.options[vehicleSelect.selectedIndex].text;
+    const vehicleVal = fields.vehicle.input.value;
     const msgVal = fields.msg.input.value.trim();
 
-    const prevBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message &rarr;';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending Message...';
+      submitBtn.textContent = 'Sending...';
     }
 
     try {
-      const payload = {
-        name: nameVal,
-        email: emailVal,
-        vehicle_category: vehicleText,
-        message: msgVal,
-        _subject: `VehiCare Inquiry from ${nameVal} [${vehicleText}]`,
-        _template: "table",
-        _captcha: "false"
-      };
-
-      const response = await fetch("https://formsubmit.co/ajax/vehicare0@gmail.com", {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
+      const res = await fetch('https://formsubmit.co/ajax/vehicare0@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          vehicle_category: vehicleVal,
+          message: msgVal,
+          _subject: `VehiCare Inquiry from ${nameVal} [${vehicleVal}]`,
+          _template: 'table',
+          _captcha: 'false'
+        })
       });
-
-      if (response.ok) {
-        showBanner(
-          '<strong>Message sent to VehiCare.</strong> Thank you for reaching out—we have routed your note to <code>vehicare0@gmail.com</code> and will reply to your email shortly.',
-          'success'
-        );
-        form.reset();
-      } else {
-        throw new Error('FormSubmit status ' + response.status);
+      if (!res.ok) throw new Error('Status ' + res.status);
+      if (banner) {
+        banner.textContent = 'Message sent. We will reply to your email shortly.';
+        banner.hidden = false;
       }
-    } catch (err) {
-      console.warn('FormSubmit network fallback:', err);
-      const mailtoUrl = `mailto:vehicare0@gmail.com?subject=${encodeURIComponent('VehiCare Inquiry from ' + nameVal)}&body=${encodeURIComponent(msgVal + '\n\nSender: ' + nameVal + ' (' + emailVal + ')\nVehicle: ' + vehicleText)}`;
-      window.location.href = mailtoUrl;
-      showBanner(
-        '<strong>Email client opened:</strong> If your mail app did not launch automatically, please email us directly at <a href="mailto:vehicare0@gmail.com"><strong>vehicare0@gmail.com</strong></a>.',
-        'success'
-      );
+      form.reset();
+    } catch {
+      window.location.href = `mailto:vehicare0@gmail.com?subject=${encodeURIComponent('VehiCare Inquiry from ' + nameVal)}&body=${encodeURIComponent(msgVal + '\n\n' + nameVal + ' (' + emailVal + ') · ' + vehicleVal)}`;
+      if (banner) {
+        banner.textContent = 'Opening your email app. You can also write to vehicare0@gmail.com.';
+        banner.hidden = false;
+      }
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = prevBtnText;
+        submitBtn.textContent = 'Send Message';
       }
     }
   });
 }
 
-/* ==========================================================================
-   11. Interactive Pricing Card Selection
-   ========================================================================== */
-function initPricingSelection() {
-  const cards = document.querySelectorAll('.pricing-plan-card');
-  const btnFree = document.getElementById('pricingBtnFree');
-  const btnPremium = document.getElementById('pricingBtnPremium');
+function initTopicPile() {
+  const stage = document.getElementById('topicPileStage');
+  if (!stage) return;
 
-  if (cards.length === 0) return;
+  const items = Array.from(stage.querySelectorAll('.pile-item'));
+  if (items.length === 0) return;
 
-  function selectPlan(selectedCard) {
-    cards.forEach(card => {
-      const isTarget = card === selectedCard;
-      card.classList.toggle('is-selected', isTarget);
-      card.setAttribute('aria-checked', isTarget ? 'true' : 'false');
-    });
+  let lastWidth = 0;
 
-    const isPremium = selectedCard.getAttribute('data-plan') === 'premium';
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
 
-    if (btnFree && btnPremium) {
-      if (isPremium) {
-        btnPremium.classList.remove('btn-secondary');
-        btnPremium.classList.add('btn-primary');
-        btnFree.classList.remove('btn-primary');
-        btnFree.classList.add('btn-secondary');
+  function endpoints(b) {
+    if (b.halfLen < 0.5) {
+      return { ax: b.x, ay: b.y, bx: b.x, by: b.y };
+    }
+    const c = Math.cos(b.angle) * b.halfLen;
+    const s = Math.sin(b.angle) * b.halfLen;
+    return { ax: b.x - c, ay: b.y - s, bx: b.x + c, by: b.y + s };
+  }
+
+  function closestPtPointSegment(px, py, ax, ay, bx, by) {
+    const abx = bx - ax;
+    const aby = by - ay;
+    const lenSq = abx * abx + aby * aby;
+    if (lenSq < 1e-8) return { x: ax, y: ay };
+    const t = clamp(((px - ax) * abx + (py - ay) * aby) / lenSq, 0, 1);
+    return { x: ax + t * abx, y: ay + t * aby };
+  }
+
+  function closestPtsSegments(p1x, p1y, q1x, q1y, p2x, p2y, q2x, q2y) {
+    const d1x = q1x - p1x;
+    const d1y = q1y - p1y;
+    const d2x = q2x - p2x;
+    const d2y = q2y - p2y;
+    const rx = p1x - p2x;
+    const ry = p1y - p2y;
+    const a = d1x * d1x + d1y * d1y;
+    const e = d2x * d2x + d2y * d2y;
+    const f = d2x * rx + d2y * ry;
+    let s = 0;
+    let t = 0;
+
+    if (a <= 1e-8 && e <= 1e-8) {
+      return { c1x: p1x, c1y: p1y, c2x: p2x, c2y: p2y };
+    }
+    if (a <= 1e-8) {
+      t = clamp(f / e, 0, 1);
+    } else {
+      const c = d1x * rx + d1y * ry;
+      if (e <= 1e-8) {
+        s = clamp(-c / a, 0, 1);
       } else {
-        btnFree.classList.remove('btn-secondary');
-        btnFree.classList.add('btn-primary');
-        btnPremium.classList.remove('btn-primary');
-        btnPremium.classList.add('btn-secondary');
+        const b = d1x * d2x + d1y * d2y;
+        const denom = a * e - b * b;
+        if (denom > 1e-8) {
+          s = clamp((b * f - c * e) / denom, 0, 1);
+        } else {
+          s = 0.5;
+        }
+        t = (b * s + f) / e;
+        if (t < 0) {
+          t = 0;
+          s = clamp(-c / a, 0, 1);
+        } else if (t > 1) {
+          t = 1;
+          s = clamp((b - c) / a, 0, 1);
+        }
       }
+    }
+    return {
+      c1x: p1x + d1x * s,
+      c1y: p1y + d1y * s,
+      c2x: p2x + d2x * t,
+      c2y: p2y + d2y * t
+    };
+  }
+
+  function resolveContact(a, b, px, py, qx, qy, applyVelocity) {
+    let nx = qx - px;
+    let ny = qy - py;
+    let dist = Math.hypot(nx, ny);
+    const minDist = a.r + b.r;
+    if (dist >= minDist) return;
+
+    if (dist < 1e-5) {
+      nx = (a.x <= b.x ? 0.15 : -0.15);
+      ny = -0.988;
+      dist = 0;
+    } else {
+      nx /= dist;
+      ny /= dist;
+    }
+
+    const pen = minDist - dist;
+    const totalInvM = a.invM + b.invM;
+    const sepA = pen * (a.invM / totalInvM);
+    const sepB = pen * (b.invM / totalInvM);
+
+    a.x -= nx * sepA;
+    a.y -= ny * sepA;
+    b.x += nx * sepB;
+    b.y += ny * sepB;
+
+    const rAx = px - a.x;
+    const rAy = py - a.y;
+    const rBx = qx - b.x;
+    const rBy = qy - b.y;
+
+    // Gentle geometric torque so tilted pills hug rounded neighbors without snapping to max angle
+    const geoTorque = pen * 0.00018;
+    if (!a.isCircle) a.angle -= (rAx * ny - rAy * nx) * geoTorque;
+    if (!b.isCircle) b.angle += (rBx * ny - rBy * nx) * geoTorque;
+
+    if (!applyVelocity) return;
+
+    const vAx = a.vx - a.va * rAy;
+    const vAy = a.vy + a.va * rAx;
+    const vBx = b.vx - b.va * rBy;
+    const vBy = b.vy + b.va * rBx;
+    const rvx = vBx - vAx;
+    const rvy = vBy - vAy;
+    const velAlongNormal = rvx * nx + rvy * ny;
+
+    if (velAlongNormal > 0) return;
+
+    const rACrossN = rAx * ny - rAy * nx;
+    const rBCrossN = rBx * ny - rBy * nx;
+    const invMassSum =
+      totalInvM +
+      (a.isCircle ? 0 : rACrossN * rACrossN * a.invI) +
+      (b.isCircle ? 0 : rBCrossN * rBCrossN * b.invI);
+
+    const j = (-(1.02) * velAlongNormal) / invMassSum;
+    const impX = j * nx;
+    const impY = j * ny;
+
+    a.vx -= impX * a.invM;
+    a.vy -= impY * a.invM;
+    b.vx += impX * b.invM;
+    b.vy += impY * b.invM;
+    if (!a.isCircle) a.va -= rACrossN * j * a.invI;
+    if (!b.isCircle) b.va += rBCrossN * j * b.invI;
+
+    // High Coulomb friction so tilted pills rest stably on top of each other
+    const tx = -ny;
+    const ty = nx;
+    const velAlongTan = rvx * tx + rvy * ty;
+    const rACrossT = rAx * ty - rAy * tx;
+    const rBCrossT = rBx * ty - rBy * tx;
+    const invTanSum =
+      totalInvM +
+      (a.isCircle ? 0 : rACrossT * rACrossT * a.invI) +
+      (b.isCircle ? 0 : rBCrossT * rBCrossT * b.invI);
+    const jtRaw = -velAlongTan / invTanSum;
+    const maxF = j * 0.72;
+    const jt = clamp(jtRaw, -maxF, maxF);
+
+    a.vx -= jt * tx * a.invM;
+    a.vy -= jt * ty * a.invM;
+    b.vx += jt * tx * b.invM;
+    b.vy += jt * ty * b.invM;
+    if (!a.isCircle) a.va -= rACrossT * jt * a.invI;
+    if (!b.isCircle) b.va += rBCrossT * jt * b.invI;
+  }
+
+  function resolvePair(a, b, applyVelocity) {
+    const eA = endpoints(a);
+    const eB = endpoints(b);
+
+    // Primary closest segment-segment contact
+    const cp = closestPtsSegments(eA.ax, eA.ay, eA.bx, eA.by, eB.ax, eB.ay, eB.bx, eB.by);
+    resolveContact(a, b, cp.c1x, cp.c1y, cp.c2x, cp.c2y, applyVelocity);
+
+    // Secondary endpoint contacts stabilize near-parallel pills resting flat on each other
+    if (!a.isCircle && !b.isCircle) {
+      const eA2 = endpoints(a);
+      const eB2 = endpoints(b);
+      const p1 = closestPtPointSegment(eA2.ax, eA2.ay, eB2.ax, eB2.ay, eB2.bx, eB2.by);
+      resolveContact(a, b, eA2.ax, eA2.ay, p1.x, p1.y, false);
+      const p2 = closestPtPointSegment(eA2.bx, eA2.by, eB2.ax, eB2.ay, eB2.bx, eB2.by);
+      resolveContact(a, b, eA2.bx, eA2.by, p2.x, p2.y, false);
     }
   }
 
-  cards.forEach(card => {
-    card.addEventListener('click', (e) => {
-      selectPlan(card);
-    });
+  function resolveWalls(b, W, floorY, maxAngle) {
+    if (b.isCircle) {
+      b.angle = 0;
+      b.va = 0;
+    } else {
+      b.angle = clamp(b.angle, -maxAngle, maxAngle);
+    }
 
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectPlan(card);
-      } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        const next = card.nextElementSibling;
-        if (next && next.classList.contains('pricing-plan-card')) {
-          selectPlan(next);
-          next.focus();
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        const prev = card.previousElementSibling;
-        if (prev && prev.classList.contains('pricing-plan-card')) {
-          selectPlan(prev);
-          prev.focus();
+    const e = endpoints(b);
+    const pts = b.isCircle
+      ? [{ x: e.ax, y: e.ay }]
+      : [{ x: e.ax, y: e.ay }, { x: e.bx, y: e.by }];
+
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k];
+      if (p.x - b.r < 0) {
+        const pen = b.r - p.x;
+        b.x += pen;
+        if (b.vx < 0) b.vx *= -0.1;
+      }
+      if (p.x + b.r > W) {
+        const pen = p.x + b.r - W;
+        b.x -= pen;
+        if (b.vx > 0) b.vx *= -0.1;
+      }
+      if (p.y + b.r > floorY) {
+        const pen = p.y + b.r - floorY;
+        b.y -= pen;
+        if (b.vy > 0) b.vy = 0;
+        b.vx *= 0.65;
+        if (!b.isCircle) {
+          const rx = p.x - b.x;
+          // Floor pushes upward (Fy < 0): torque = rx * (-pen), leveling an unsupported end naturally
+          b.va -= rx * pen * 0.00035;
+          b.va *= 0.76;
         }
       }
-    });
-  });
-}
+    }
 
-/* ==========================================================================
-   11. Utilities (Back-to-Top & Copyright Year)
-   ========================================================================== */
-function initUtilities() {
-  const yearEl = document.getElementById('copyrightYear');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+    // Final hard clamp after any endpoint adjustment
+    const e2 = endpoints(b);
+    const minX = Math.min(e2.ax, e2.bx) - b.r;
+    const maxX = Math.max(e2.ax, e2.bx) + b.r;
+    const maxY = Math.max(e2.ay, e2.by) + b.r;
+    if (minX < 0) b.x -= minX;
+    if (maxX > W) b.x -= (maxX - W);
+    if (maxY > floorY) b.y -= (maxY - floorY);
   }
 
-  const topBtn = document.getElementById('backToTopBtn');
-  if (topBtn) {
-    topBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+  function layoutPile() {
+    const W = Math.floor(stage.clientWidth);
+    if (W < 240) return;
+    lastWidth = W;
+
+    // Reset briefly to measure intrinsic rendered widths & heights cleanly
+    stage.classList.remove('is-piled');
+    stage.style.height = '';
+    items.forEach(el => {
+      el.style.transform = '';
+    });
+
+    const MAX_ANGLE = 0.54; // ~31 deg max tilt so every label stays legible
+    const simH = Math.max(520, Math.round(W * 0.9));
+    const floorY = simH;
+
+    // Shuffle pills randomly on every load while spreading circular stamps across zones
+    const circles = items.filter(el => el.dataset.kind === 'circle');
+    const pills = items.filter(el => el.dataset.kind !== 'circle');
+    for (let i = pills.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pills[i];
+      pills[i] = pills[j];
+      pills[j] = tmp;
+    }
+
+    const bodies = [];
+    const ordered = [];
+
+    // Interleave circles and pills into drop waves so they interlock randomly
+    const circleTargets = {
+      left: 0.09 + Math.random() * 0.09,
+      'mid-left': 0.24 + Math.random() * 0.14,
+      right: 0.84 + Math.random() * 0.08
+    };
+
+    circles.forEach(el => {
+      ordered.push({
+        el,
+        targetRatio: circleTargets[el.dataset.zone] ?? (0.15 + Math.random() * 0.7),
+        wave: el.dataset.zone === 'mid-left' ? 1 : 0
       });
     });
+
+    pills.forEach((el, idx) => {
+      const slot = (idx + 0.5) / pills.length;
+      const jitter = (Math.random() - 0.5) * 0.18;
+      ordered.push({
+        el,
+        targetRatio: clamp(slot + jitter, 0.08, 0.92),
+        wave: Math.floor(idx / Math.max(3, Math.floor(W / 210)))
+      });
+    });
+
+    // Randomize order within the simulation array so collision order has no directional bias
+    for (let i = ordered.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = ordered[i];
+      ordered[i] = ordered[j];
+      ordered[j] = tmp;
+    }
+
+    ordered.forEach((entry, idx) => {
+      const rect = entry.el.getBoundingClientRect();
+      const w = Math.max(36, rect.width);
+      const h = Math.max(36, rect.height);
+      const isCircle = entry.el.dataset.kind === 'circle';
+      const r = isCircle ? Math.max(w, h) * 0.5 : h * 0.5;
+      const halfLen = isCircle ? 0 : Math.max(0, (w - h) * 0.5);
+      const area = isCircle ? Math.PI * r * r : (w - h) * h + Math.PI * r * r;
+      const mass = Math.max(1, area / 2200);
+      const inertia = mass * (w * w + h * h) / 10;
+
+      const x = clamp(entry.targetRatio * W, halfLen + r + 2, W - halfLen - r - 2);
+      const spawnOffset = entry.wave * 76 + (idx % 3) * 26 + Math.random() * 28;
+      const y = floorY - r - 28 - spawnOffset;
+      const initAngle = isCircle ? 0 : (Math.random() * 2 - 1) * 0.48;
+
+      bodies.push({
+        el: entry.el,
+        w,
+        h,
+        r,
+        halfLen,
+        isCircle,
+        invM: 1 / mass,
+        invI: isCircle ? 0 : 1 / inertia,
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: 0,
+        angle: initAngle,
+        va: isCircle ? 0 : (Math.random() - 0.5) * 0.03
+      });
+    });
+
+    // Run fast synchronous rigid-body gravity settling (~2-3ms)
+    const STEPS = 260;
+    const SUB_ITERS = 6;
+    const GRAVITY = 0.58;
+
+    for (let step = 0; step < STEPS; step++) {
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        b.vy += GRAVITY;
+        b.vx *= 0.87;
+        b.vy *= 0.94;
+        b.va *= 0.78;
+        b.x += b.vx;
+        b.y += b.vy;
+        if (!b.isCircle) {
+          b.angle = clamp(b.angle + b.va, -MAX_ANGLE, MAX_ANGLE);
+        }
+      }
+
+      for (let iter = 0; iter < SUB_ITERS; iter++) {
+        const applyVel = iter === 0;
+        for (let i = 0; i < bodies.length; i++) {
+          for (let j = i + 1; j < bodies.length; j++) {
+            resolvePair(bodies[i], bodies[j], applyVel);
+          }
+        }
+        for (let i = 0; i < bodies.length; i++) {
+          resolveWalls(bodies[i], W, floorY, MAX_ANGLE);
+        }
+      }
+    }
+
+    // Final micro-seat pass to eliminate any remaining sub-pixel gap or overlap
+    for (let pass = 0; pass < 18; pass++) {
+      for (let i = 0; i < bodies.length; i++) {
+        bodies[i].y += 0.22;
+      }
+      for (let iter = 0; iter < 5; iter++) {
+        for (let i = 0; i < bodies.length; i++) {
+          for (let j = i + 1; j < bodies.length; j++) {
+            resolvePair(bodies[i], bodies[j], false);
+          }
+        }
+        for (let i = 0; i < bodies.length; i++) {
+          resolveWalls(bodies[i], W, floorY, MAX_ANGLE);
+        }
+      }
+    }
+
+    // Compute exact top of the settled pile so stage has zero wasted height
+    let minY = floorY;
+    for (let i = 0; i < bodies.length; i++) {
+      const b = bodies[i];
+      const e = endpoints(b);
+      const top = Math.min(e.ay, e.by) - b.r;
+      if (top < minY) minY = top;
+    }
+
+    const topPad = 8;
+    // Sink bottom by 1.5px into footer seam so rounded strokes sit 100% flush with zero white gap
+    const stageH = Math.ceil(floorY - minY + topPad - 1.5);
+    const shiftY = minY - topPad;
+
+    stage.classList.add('is-piled');
+    stage.style.height = `${stageH}px`;
+
+    for (let i = 0; i < bodies.length; i++) {
+      const b = bodies[i];
+      const left = b.x - b.w * 0.5;
+      const top = (b.y - shiftY) - b.h * 0.5;
+      const deg = (b.angle * 180) / Math.PI;
+      b.el.style.transform = `translate3d(${left.toFixed(2)}px, ${top.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg)`;
+    }
   }
+
+  layoutPile();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      layoutPile();
+    });
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nextW = Math.floor(stage.clientWidth);
+      if (Math.abs(nextW - lastWidth) > 8) {
+        layoutPile();
+      }
+    }, 140);
+  });
+}
+
+function initCopyrightYear() {
+  const el = document.getElementById('copyrightYear');
+  if (el) el.textContent = new Date().getFullYear();
 }

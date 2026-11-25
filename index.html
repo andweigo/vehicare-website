@@ -1,111 +1,60 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0A0A0A" id="metaThemeColor">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#F4F4F1">
 
-  <!-- Primary Meta Tags -->
-  <title>VehiCare — Multi-Vehicle Diagnostics &amp; Maintenance Intelligence</title>
-  <meta name="title" content="VehiCare — Multi-Vehicle Diagnostics &amp; Maintenance Intelligence">
-  <meta name="description" content="Modern minimalist automotive mechanical diagnostics, maintenance tracking, and garage intelligence for cars, motorcycles, and bicycles on Android.">
-  <meta name="keywords" content="vehicle diagnostics, motorcycle maintenance, car OBD-II triage, bicycle brake bleed, repair cost estimator, VehiCare Android APK">
+  <title>VehiCare — Smart Vehicle Diagnostics &amp; Maintenance</title>
+  <meta name="description" content="AI-assisted diagnostics, maintenance tracking, and repair shop guidance for cars, motorcycles, and bicycles on Android.">
   <meta name="author" content="VehiCare">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://vehicare.onrender.com/">
-  <meta property="og:title" content="VehiCare — Multi-Vehicle Diagnostics &amp; Maintenance">
-  <meta property="og:description" content="Pre-workshop mechanical triage, overdue maintenance tracking, and multi-vehicle garage profiles.">
+  <meta property="og:title" content="VehiCare — Smart Vehicle Diagnostics &amp; Maintenance">
+  <meta property="og:description" content="Diagnose symptoms, track vehicle health, and prepare for repairs across cars, motorcycles, and bicycles.">
   <meta property="og:image" content="assets/logo.png">
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="VehiCare — Multi-Vehicle Diagnostics &amp; Maintenance">
-  <meta property="twitter:description" content="Pre-workshop mechanical triage and maintenance tracking for cars, motorcycles, and bicycles.">
-  <meta property="twitter:image" content="assets/logo.png">
-
-  <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
 
-  <!-- Typography: Manrope (Display), Inter (UI & Body), JetBrains Mono (Technical/Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Theme Pre-Init -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('vehicare_theme');
-        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-  <!-- Skip Navigation -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Mobile Drawer Backdrop -->
   <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
 
   <!-- ====================================================================
-       SITE HEADER
+       CENTERED-BRAND HEADER
        ==================================================================== -->
   <header class="site-header">
-    <div class="container header-container">
-      <a href="#top" class="brand" aria-label="VehiCare Home">
-        <span class="brand-icon">
-          <img src="assets/logo.png" alt="" width="32" height="32">
-        </span>
-        <span class="brand-text">Vehi<span class="brand-accent">Care</span></span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#overview">Overview</a>
-        <a href="#features">Capabilities</a>
-        <a href="#experience">App Interface</a>
+    <div class="container header-grid">
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#features">Services</a>
         <a href="#vehicles">Vehicles</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#pricing">Plans</a>
+        <a href="#plans">Plans</a>
         <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          id="themeToggleBtn"
-          class="theme-toggle"
-          aria-label="Switch color theme"
-          title="Toggle Dark / Light mode"
-        >
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+      <a href="#top" class="brand" aria-label="VehiCare Home">
+        <img src="assets/logo.png" alt="" class="brand-logo" width="28" height="28">
+        <span class="brand-name">VehiCare</span>
+      </a>
 
-        <button type="button" class="btn btn-primary btn-sm header-cta js-download-trigger">
-          Download APK
+      <div class="header-right">
+        <button type="button" class="pill-btn pill-dark js-download-trigger">
+          Download App
         </button>
 
         <button
           type="button"
           id="menuBtn"
           class="menu-btn"
-          aria-label="Open navigation menu"
+          aria-label="Open menu"
           aria-expanded="false"
           aria-controls="mobileDrawer"
         >
@@ -119,1037 +68,448 @@
     </div>
   </header>
 
-  <!-- ====================================================================
-       MOBILE NAVIGATION DRAWER
-       ==================================================================== -->
+  <!-- Mobile Drawer -->
   <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="brand">
-        <span class="brand-icon">
-          <img src="assets/logo.png" alt="" width="28" height="28">
-        </span>
-        <span class="brand-text">Vehi<span class="brand-accent">Care</span></span>
-      </div>
-      <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close navigation menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-name">VehiCare</span>
+      <button type="button" id="drawerCloseBtn" class="close-btn" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
-
-    <div class="drawer-nav">
-      <a href="#overview" class="drawer-link">Overview</a>
-      <a href="#features" class="drawer-link">Capabilities</a>
-      <a href="#experience" class="drawer-link">App Interface</a>
-      <a href="#vehicles" class="drawer-link">Supported Vehicles</a>
-      <a href="#how-it-works" class="drawer-link">How It Works</a>
-      <a href="#pricing" class="drawer-link">Plans &amp; Garage Capacity</a>
-      <a href="#download" class="drawer-link">Download Android APK</a>
-      <a href="#faq" class="drawer-link">Technical FAQ</a>
+    <div class="drawer-links">
+      <a href="#mission" class="drawer-link">Overview</a>
+      <a href="#features" class="drawer-link">Services</a>
+      <a href="#vehicles" class="drawer-link">Vehicles</a>
+      <a href="#plans" class="drawer-link">Plans</a>
+      <a href="#faq" class="drawer-link">FAQ</a>
       <a href="#contact" class="drawer-link">Contact</a>
     </div>
-
-    <div class="drawer-footer">
-      <button type="button" class="btn btn-primary btn-full js-download-trigger">
-        Download Android APK (v1.0.0)
-      </button>
-    </div>
+    <button type="button" class="pill-btn pill-orange pill-full js-download-trigger">
+      Download Android APK
+    </button>
   </nav>
 
   <main id="main-content">
     <!-- ====================================================================
-         1. HERO SECTION (Floating hardware with live telemetry pills)
+         1. DUAL-PANEL BENTO HERO
          ==================================================================== -->
-    <section class="section hero-section" id="overview">
-      <div class="hero-ambient-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-badge-row hero-enter-1">
-            <span class="hero-kicker-pill">
-              <span class="kicker-pulse-dot" aria-hidden="true"></span>
-              Automotive Mechanical Intelligence &bull; v1.0.0 Live
-            </span>
-          </div>
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-bento">
+          <div class="hero-panel-left">
+            <div class="hero-top-copy">
+              <h1 class="hero-title">
+                Smart &amp;<br>
+                Clear Vehicle<br>
+                Diagnostics
+              </h1>
 
-          <h1 class="hero-title hero-enter-2">
-            Know what's wrong with your ride <span class="text-gradient-orange">before the workshop.</span>
-          </h1>
+              <p class="hero-sub">
+                Diagnose, Maintain &amp; Protect<br>
+                Every Ride with Confidence.
+              </p>
 
-          <p class="hero-lead hero-enter-3">
-            Instant diagnostic triage, acoustic sound validation, and proactive maintenance tracking for cars, motorcycles, and bicycles. Decode mechanical symptoms with real-time AI in your pocket.
-          </p>
-
-          <div class="hero-actions hero-enter-4">
-            <button type="button" class="btn btn-primary btn-glow js-download-trigger">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Download Android APK
-            </button>
-            <a href="#experience" class="btn btn-secondary">
-              Explore App Interface &rarr;
-            </a>
-          </div>
-
-          <div class="hero-specs-row hero-enter-5">
-            <div class="hero-spec-item">
-              <span class="spec-bullet">&bull;</span>
-              <span>Sub-Second AI Triage</span>
-            </div>
-            <div class="hero-spec-item">
-              <span class="spec-bullet">&bull;</span>
-              <span>94% Diagnostic Precision</span>
-            </div>
-            <div class="hero-spec-item">
-              <span class="spec-bullet">&bull;</span>
-              <span>5-Profile Fleet Garage</span>
-            </div>
-            <div class="hero-spec-item">
-              <span class="spec-bullet">&bull;</span>
-              <span>Android 8.0+ Ready (136 MB)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Floating 3D Perspective Hardware Showcase with Orbiting Telemetry Pills -->
-        <div class="hero-stage-col hero-enter-stage">
-          <div class="hero-stage-wrapper">
-            <div
-              class="hero-floating-frame"
-              id="heroMockupFrame"
-              role="button"
-              tabindex="0"
-              aria-label="Click to inspect 3-device perspective showcase in full resolution"
-            >
-              <img
-                src="assets/screenshots/mockup-trio-showcase.png"
-                alt="VehiCare 3-Device Perspective Showcase: AI Consultation, History Log, and Multi-Vehicle Garage"
-                class="hero-floating-img"
-                width="787"
-                height="698"
-                loading="eager"
-              >
-            </div>
-
-            <!-- Floating Live Telemetry Badge 1: Active Vehicle Condition -->
-            <div class="hero-telemetry-pill pill-top-right" aria-hidden="true">
-              <span class="telemetry-pill-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="5.5" cy="17.5" r="3.5"></circle>
-                  <circle cx="18.5" cy="17.5" r="3.5"></circle>
-                  <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5L9 11h4l2 6.5"></path>
-                  <path d="m14 11-4-5-3 3"></path>
+              <button type="button" class="pill-btn pill-orange js-download-trigger">
+                Get Started
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
                 </svg>
-              </span>
-              <div class="telemetry-pill-text">
-                <span class="telemetry-pill-title">Trek Marlin 7</span>
-                <span class="telemetry-pill-sub"><span class="status-pulse-dot"></span> 94% Optimal Health</span>
-              </div>
+              </button>
             </div>
 
-            <!-- Floating Live Telemetry Badge 2: Diagnostic Severity Alert -->
-            <div class="hero-telemetry-pill pill-bottom-left" aria-hidden="true">
-              <span class="telemetry-pill-icon icon-warn" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
-                  <line x1="12" y1="9" x2="12" y2="13"></line>
-                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            <div class="hero-platform-row">
+              <button type="button" class="platform-chip js-download-trigger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
-              </span>
-              <div class="telemetry-pill-text">
-                <span class="telemetry-pill-title">Diagnostic Alert</span>
-                <span class="telemetry-pill-sub">Inspect brake pads &bull; Caliper check</span>
-              </div>
-            </div>
-
-            <!-- Floating Live Telemetry Badge 3: Fleet Garage Capacity -->
-            <div class="hero-telemetry-pill pill-bottom-right" aria-hidden="true">
-              <span class="telemetry-pill-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <span>Android APK v1.0.0</span>
+              </button>
+              <a href="#spotlight" class="platform-chip">
+                <span>See Screens</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
                 </svg>
-              </span>
-              <div class="telemetry-pill-text">
-                <span class="telemetry-pill-title">Premium Fleet</span>
-                <span class="telemetry-pill-sub">4 of 5 Profiles Active</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         2. CORE CAPABILITIES (Varied Compositions per Section 8)
-         ==================================================================== -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head-minimal reveal-on-scroll">
-          <span class="kicker">Platform Capabilities</span>
-          <h2 class="section-title">Intelligence tailored to every mechanical system.</h2>
-          <p class="section-lead">
-            Designed to help drivers and riders interpret symptoms, prioritize preventive maintenance, and manage vehicle health across two wheels and four.
-          </p>
-        </div>
-
-        <!-- Composition A: AI Vehicle Diagnosis & Repair Assistance (Editorial 2-Column Split) -->
-        <div class="capability-editorial-row reveal-on-scroll">
-          <div class="capability-editorial-copy">
-            <span class="capability-micro-tag">AI Vehicle Diagnosis &amp; Repair Assistance</span>
-            <h3 class="capability-heading">Translate unfamiliar sounds and symptoms into clear next steps.</h3>
-            <p class="capability-description">
-              Powered by a dedicated Node.js AI microservice orchestrated with <strong>Google Gemini 3.8 Flash</strong>, VehiCare supports 4 input modalities: conversational text (including Taglish), acoustic audio recordings validated for vehicle-generated sounds, component photos with visual vehicle mismatch detection, and video clips up to 30 seconds.
-            </p>
-
-            <div class="capability-spec-grid">
-              <div class="spec-point">
-                <strong>Acoustic Sound &amp; Wear Validation:</strong>
-                <span>Specialized acoustic filters analyze engine knock and belt squeal while filtering out speech and background noise.</span>
-              </div>
-              <div class="spec-point">
-                <strong>4-Tier Severity &amp; Confidence Rating:</strong>
-                <span>Classifies issues into LOW, MODERATE, HIGH, or CRITICAL with numerical confidence scores (e.g. 92%) and estimated repair costs in PHP.</span>
-              </div>
-              <div class="spec-point">
-                <strong>Deductive Repair Guidance:</strong>
-                <span>Narrows down probable root causes without repetitive canned responses, providing actionable safe checks before workshop visits.</span>
-              </div>
-            </div>
-
-            <div class="capability-note-box">
-              <span class="note-label">Educational Boundary Notice</span>
-              <p>VehiCare is an educational pre-workshop triage assistant designed to prepare owners for service conversations. It does not replace physical inspections by certified technicians or specialized diagnostic scan tools.</p>
-            </div>
-          </div>
-
-          <div class="capability-editorial-card">
-            <div class="tech-card-header">
-              <span class="tech-card-pill">Contextual AI Consultation &bull; Gemini 3.8 Flash</span>
-              <span class="tech-card-meta">2017 Yamaha Sniper 150 &bull; 150cc SOHC 4V Liquid-Cooled</span>
-            </div>
-            <div class="tech-card-body">
-              <div class="tech-dialogue-item">
-                <span class="tech-user-label">Symptom Input (Text &bull; Acoustic Audio):</span>
-                <p>"Metallic clicking sound near top end during cold idle, plus spongy rear brake pedal."</p>
-              </div>
-              <div class="tech-ai-response">
-                <span class="tech-ai-label">VehiCare Diagnostic Guidance (Confidence: 92% &bull; Est. Cost: &#8369;450&ndash;&#8369;1,850 PHP):</span>
-                <ul class="tech-guidance-list">
-                  <li><strong>Probable Cause 1 (Severity: LOW):</strong> Valve tappet clearance exceeds intake tolerance (spec: 0.10–0.14 mm). Tappet slap normalizes as engine warms and oil circulates.</li>
-                  <li><strong>Probable Cause 2 (Severity: CRITICAL):</strong> Air pocket in rear hydraulic brake line or friction pad worn to backing plate. Immediate brake bleed required.</li>
-                  <li><strong>Urgency:</strong> Immediate inspection needed for rear hydraulic caliper; Routine adjustment for valve lash at next periodic service.</li>
-                  <li><strong>Recommended Oil Spec:</strong> 10W-40 4T JASO MA2 (wet-clutch shear and friction protection).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Composition B: Maintenance Tracking & Smart Recommendations (Asymmetric 2-Card Spotlight) -->
-        <div class="capability-spotlight-grid reveal-on-scroll">
-          <div class="spotlight-card">
-            <div class="spotlight-card-header">
-              <div>
-                <span class="capability-micro-tag">Maintenance Intelligence</span>
-                <h3 class="spotlight-title">Real-Time Condition &amp; Preventive Upkeep</h3>
-              </div>
-              <div class="app-vehicle-badge">
-                <span class="app-vehicle-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="5.5" cy="17.5" r="3.5"></circle>
-                    <circle cx="18.5" cy="17.5" r="3.5"></circle>
-                    <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5L9 11h4l2 6.5"></path>
-                    <path d="m14 11-4-5-3 3"></path>
-                  </svg>
-                </span>
-                <span class="app-vehicle-label">Trek Marlin 7</span>
-              </div>
-            </div>
-            <p class="spotlight-desc">
-              Continuous diagnostic health tracking locked to your vehicle's service intervals. Instant visual triage alerts you to upcoming brake inspections and fluid life before costly mechanical breakdown.
-            </p>
-
-            <!-- Authentic App Component Snapshot: Condition Gauge & Schedule -->
-            <div class="app-preview-card">
-              <div class="app-preview-top">
-                <div class="app-gauge-wrap">
-                  <div class="app-gauge-circle">
-                    <svg viewBox="0 0 100 100" class="app-gauge-svg" aria-hidden="true">
-                      <circle cx="50" cy="50" r="42" class="gauge-bg" />
-                      <circle cx="50" cy="50" r="42" class="gauge-fill" stroke-dasharray="264" stroke-dashoffset="16" />
-                    </svg>
-                    <div class="app-gauge-text">
-                      <span class="gauge-val">94<small>%</small></span>
-                      <span class="gauge-label">HEALTH</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="app-gauge-meta">
-                  <div class="app-status-pill status-optimal">
-                    <span class="status-pulse-dot" aria-hidden="true"></span>
-                    <span>OPTIMAL &bull; All systems checked</span>
-                  </div>
-                  <div class="app-stat-counters">
-                    <div class="stat-pill"><strong class="stat-num stat-orange">4</strong> Due soon</div>
-                    <div class="stat-pill"><strong class="stat-num">0</strong> Overdue</div>
-                    <div class="stat-pill"><strong class="stat-num stat-green">3</strong> Done</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="app-preview-rec">
-                <div class="rec-header">
-                  <span class="app-tag tag-preventive">RECOMMENDED NEXT</span>
-                  <span class="rec-type">Scheduled Maintenance</span>
-                </div>
-                <div class="rec-title">Inspect brake pads</div>
-                <p class="rec-desc">Standard vehicle intervals for hydraulic disc calipers. Wear indicator check and rotor alignment.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="spotlight-card">
-            <div class="spotlight-card-header">
-              <div>
-                <span class="capability-micro-tag">Smart Recommendations</span>
-                <h3 class="spotlight-title">Fleet Diagnostic Categories</h3>
-              </div>
-              <div class="app-plan-badge">
-                <span class="app-plan-dot" aria-hidden="true"></span>
-                <span>Premium Garage: 4/5 Profiles</span>
-              </div>
-            </div>
-            <p class="spotlight-desc">
-              VehiCare organizes maintenance tasks across specific mechanical subsystems with clear urgency rankings, direct walkthrough guides, and AI assistance:
-            </p>
-
-            <div class="category-cards-grid">
-              <div class="app-cat-card">
-                <div class="cat-card-top">
-                  <span class="cat-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="9"></circle>
-                      <circle cx="12" cy="12" r="3"></circle>
-                      <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
-                    </svg>
-                  </span>
-                  <span class="app-tag tag-preventive">PREVENTIVE</span>
-                </div>
-                <h4 class="cat-title">Hydraulic Brakes</h4>
-                <p class="cat-meta">1 recommended &bull; Pad wear &amp; mineral oil check</p>
-              </div>
-
-              <div class="app-cat-card">
-                <div class="cat-card-top">
-                  <span class="cat-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="9"></circle>
-                      <circle cx="12" cy="12" r="4"></circle>
-                      <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line>
-                      <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
-                      <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line>
-                      <line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line>
-                    </svg>
-                  </span>
-                  <span class="app-tag tag-preventive">PREVENTIVE</span>
-                </div>
-                <h4 class="cat-title">Tires &amp; Wheels</h4>
-                <p class="cat-meta">2 recommended &bull; PSI pressure &amp; rim true</p>
-              </div>
-
-              <div class="app-cat-card">
-                <div class="cat-card-top">
-                  <span class="cat-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                    </svg>
-                  </span>
-                  <span class="app-tag tag-neutral">SCHEDULED</span>
-                </div>
-                <h4 class="cat-title">Chain &amp; Drive</h4>
-                <p class="cat-meta">Chain stretch 0.5% &bull; Dry lube interval</p>
-              </div>
-
-              <div class="app-cat-card">
-                <div class="cat-card-top">
-                  <span class="cat-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="3"></circle>
-                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                    </svg>
-                  </span>
-                  <span class="app-tag tag-neutral">INSPECTION</span>
-                </div>
-                <h4 class="cat-title">Gears &amp; Drivetrain</h4>
-                <p class="cat-meta">B-limit screw &amp; cable tension alignment</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Composition C: Repair Shop Locator & Vehicle History (Horizon Dual Feature) -->
-        <div class="capability-horizon-row reveal-on-scroll">
-          <div class="horizon-item">
-            <span class="capability-micro-tag">Repair Shop Locator</span>
-            <h4 class="horizon-title">Geospatial Workshop Discovery &amp; Navigation</h4>
-            <p class="horizon-desc">
-              Interactive map categorized by vehicle specialty (Cars, Motorcycles, Bicycles, or All). View verified accreditation badges, customer star ratings (e.g. 4.85/5), physical street addresses, and initiate direct telephone contact or route navigation.
-            </p>
-          </div>
-
-          <div class="horizon-item">
-            <span class="capability-micro-tag">Vehicle History</span>
-            <h4 class="horizon-title">Searchable Diagnostic Activity Log &amp; Summaries</h4>
-            <p class="horizon-desc">
-              Review every recorded session with continuity. Filter consultations across Diagnoses, Chats, or Maintenance records, complete with concise AI-generated key takeaways, cost logs, and instant keyword search.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3. AUTHENTIC APP INTERFACE (Mobbin-Style Minimalist Showcase)
-         ==================================================================== -->
-    <section class="section section-subtle" id="experience">
-      <div class="container">
-        <div class="section-head-minimal reveal-on-scroll">
-          <span class="kicker">App Interface</span>
-          <h2 class="section-title">The entire health of your ride at a glance.</h2>
-          <p class="section-lead">
-            Direct captures from the VehiCare Android application. Every view is locked to your active vehicle profile with model-specific mechanical thresholds.
-          </p>
-        </div>
-
-        <div class="walkthrough-layout reveal-on-scroll">
-          <!-- Minimalist Nav Switcher (Apple/Mobbin style - clean left accent line) -->
-          <div class="walkthrough-nav" role="tablist" aria-label="VehiCare Application Screens">
-            <button
-              type="button"
-              class="walkthrough-item active"
-              id="tab-screen-01"
-              data-screen="01"
-              role="tab"
-              aria-selected="true"
-              aria-controls="walkthroughStagePanel"
-              tabindex="0"
-            >
-              <span class="walkthrough-num">01</span>
-              <div class="walkthrough-content">
-                <h3 class="walkthrough-item-title">Maintenance &amp; Preventive Care</h3>
-                <p class="walkthrough-item-desc">
-                  Active Trek Marlin 7 maintenance tracker with 94% optimal condition, upcoming brake pad inspection guide, and zero overdue items.
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="walkthrough-item"
-              id="tab-screen-02"
-              data-screen="02"
-              role="tab"
-              aria-selected="false"
-              aria-controls="walkthroughStagePanel"
-              tabindex="-1"
-            >
-              <span class="walkthrough-num">02</span>
-              <div class="walkthrough-content">
-                <h3 class="walkthrough-item-title">Intelligent Automotive &amp; Bike AI Assistant</h3>
-                <p class="walkthrough-item-desc">
-                  Conversational AI triage ready to diagnose mechanical symptoms, sound recordings, and ride anomalies for Trek Marlin 7.
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="walkthrough-item"
-              id="tab-screen-03"
-              data-screen="03"
-              role="tab"
-              aria-selected="false"
-              aria-controls="walkthroughStagePanel"
-              tabindex="-1"
-            >
-              <span class="walkthrough-num">03</span>
-              <div class="walkthrough-content">
-                <h3 class="walkthrough-item-title">Daily Vehicle Command Hub</h3>
-                <p class="walkthrough-item-desc">
-                  Active vehicle cockpit displaying real-time 94% diagnostic condition, one-tap "Something wrong?" intake, and garage switcher.
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="walkthrough-item"
-              id="tab-screen-04"
-              data-screen="04"
-              role="tab"
-              aria-selected="false"
-              aria-controls="walkthroughStagePanel"
-              tabindex="-1"
-            >
-              <span class="walkthrough-num">04</span>
-              <div class="walkthrough-content">
-                <h3 class="walkthrough-item-title">Garage Profile &amp; Fleet Management</h3>
-                <p class="walkthrough-item-desc">
-                  User profile and garage limit management on Premium Plan (4 of 5 vehicles configured) with dark theme preferences.
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="walkthrough-item"
-              id="tab-screen-05"
-              data-screen="05"
-              role="tab"
-              aria-selected="false"
-              aria-controls="walkthroughStagePanel"
-              tabindex="-1"
-            >
-              <span class="walkthrough-num">05</span>
-              <div class="walkthrough-content">
-                <h3 class="walkthrough-item-title">Diagnostic Alerts &amp; Fleet Notifications</h3>
-                <p class="walkthrough-item-desc">
-                  Chronological feed of high-severity diagnostic alerts, preventive maintenance recommendations, and fleet notifications.
-                </p>
-              </div>
-            </button>
-          </div>
-
-          <!-- Floating Phone Display (Pure device on canvas, zero container box) -->
-          <div
-            class="walkthrough-display"
-            id="walkthroughStagePanel"
-            role="tabpanel"
-            aria-labelledby="tab-screen-01"
-            aria-live="polite"
-          >
-            <div
-              class="walkthrough-floating-device"
-              id="walkthroughFrame"
-              role="button"
-              tabindex="0"
-              aria-label="Click to zoom current application screenshot"
-            >
-              <img
-                id="stageImage"
-                src="assets/screenshots/mockup-maintenance.png"
-                alt="VehiCare Maintenance screen showing 94% Optimal Health, Inspect brake pads recommendation, and scheduled service tracking for Trek Marlin 7"
-                class="walkthrough-floating-img"
-                width="360"
-                height="710"
-              >
-            </div>
-            <p class="walkthrough-caption" id="stageCaption">
-              Maintenance Center on a 2021 Trek Marlin 7: 94% optimal health, 4 items due soon, and direct inspection guides.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         4. MULTI-VEHICLE COVERAGE & FLEET PLATFORM
-         ==================================================================== -->
-    <section class="section" id="vehicles">
-      <div class="container">
-        <div class="section-head-minimal reveal-on-scroll">
-          <span class="kicker">Multi-Vehicle Engineering</span>
-          <h2 class="section-title">Engineered for two wheels and four.</h2>
-          <p class="section-lead">
-            A motorcycle drive chain requires fundamentally different care than an automotive OBD-II powertrain or a bicycle hydraulic disc brake.
-          </p>
-        </div>
-
-        <!-- Minimalist 3-Column Grid with Hairlines (Apple / Linear style) -->
-        <div class="vehicle-minimal-grid reveal-on-scroll">
-          <!-- Motorcycles -->
-          <div class="vehicle-col">
-            <span class="vehicle-category-tag">Two-Wheeled Powertrain</span>
-            <h3 class="vehicle-col-title">Motorcycles &amp; Scooters</h3>
-            <p class="vehicle-col-lead">High-RPM single and twin cylinders, wet clutches, and exposed final drive chains.</p>
-
-            <ul class="vehicle-spec-list">
-              <li>
-                <strong>Drive Chain Slack:</strong>
-                <span>25–35 mm tension checks, cleaning, and lubrication every 500 km or after heavy rain.</span>
-              </li>
-              <li>
-                <strong>4T Engine Oil:</strong>
-                <span>1,500–3,000 km intervals with JASO MA2 motorcycle oil for wet-clutch shear protection.</span>
-              </li>
-              <li>
-                <strong>Brake Friction Material:</strong>
-                <span>Pad thickness inspections against backing plates to prevent gouging disc rotors.</span>
-              </li>
-            </ul>
-
-            <div class="vehicle-profile-sample">
-              <span>Sample: Yamaha Sniper 150 &bull; Vespa Sprint 150</span>
-            </div>
-          </div>
-
-          <!-- Cars -->
-          <div class="vehicle-col">
-            <span class="vehicle-category-tag">Passenger Vehicles</span>
-            <h3 class="vehicle-col-title">Cars, Sedans &amp; SUVs</h3>
-            <p class="vehicle-col-lead">OBD-II emission diagnostics, 12V charging systems, and hydraulic brake lines.</p>
-
-            <ul class="vehicle-spec-list">
-              <li>
-                <strong>OBD-II Fault Codes:</strong>
-                <span>Check Engine light interpretation (e.g. P0420 catalytic efficiency) and freeze frames.</span>
-              </li>
-              <li>
-                <strong>12V Battery Health:</strong>
-                <span>Parasitic drain isolation (>50 mA), terminal sulfation, and alternator charging rates.</span>
-              </li>
-              <li>
-                <strong>Fluids &amp; Alignment:</strong>
-                <span>Brake master cylinder bypass checks, coolant reservoir levels, and tire wear patterns.</span>
-              </li>
-            </ul>
-
-            <div class="vehicle-profile-sample">
-              <span>Sample: Honda Civic 1.5 Turbo &bull; Toyota Corolla Altis</span>
-            </div>
-          </div>
-
-          <!-- Bicycles -->
-          <div class="vehicle-col">
-            <span class="vehicle-category-tag">Pedal &amp; e-Bike</span>
-            <h3 class="vehicle-col-title">Bicycles &amp; MTBs</h3>
-            <p class="vehicle-col-lead">Hydraulic mineral oil calipers, multi-speed cassettes, and suspension linkage.</p>
-
-            <ul class="vehicle-spec-list">
-              <li>
-                <strong>Hydraulic Disc Bleeds:</strong>
-                <span>Mineral oil syringe bleeding for spongy levers and isopropyl pad deglazing.</span>
-              </li>
-              <li>
-                <strong>Chain Elongation:</strong>
-                <span>0.5%–0.75% stretch gauge verification to protect cassette teeth from sharking.</span>
-              </li>
-              <li>
-                <strong>Drivetrain Indexing:</strong>
-                <span>Barrel adjuster tension and derailleur hanger alignment for crisp, non-skipping shifts.</span>
-              </li>
-            </ul>
-
-            <div class="vehicle-profile-sample">
-              <span>Sample: Trek Marlin 7 &bull; Gravel / Commuter</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Unified Garage Showcase (Floating 3-device render, zero card container) -->
-        <div class="fleet-showcase-row reveal-on-scroll">
-          <div class="fleet-showcase-copy">
-            <span class="kicker">Unified Garage Platform</span>
-            <h3 class="fleet-showcase-title">One application for your entire garage fleet.</h3>
-            <p class="fleet-showcase-lead">
-              From motorcycle wet-clutch intervals to automotive OBD-II diagnostic freeze frames and bicycle hydraulic bleeds. Switch between vehicle profiles in seconds while keeping scheduled service alerts, AI consultations, and mechanical history synchronized.
-            </p>
-
-            <ul class="fleet-check-list">
-              <li>
-                <span class="fleet-check-icon" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span><strong>Active Profile Management:</strong> Seamless context switching between bikes, motorcycles, and cars.</span>
-              </li>
-              <li>
-                <span class="fleet-check-icon" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span><strong>Isolated Health Centers:</strong> 26 brake and 4 engine diagnostic checks categorized per ride.</span>
-              </li>
-              <li>
-                <span class="fleet-check-icon" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span><strong>Up to 5 Protected Profiles:</strong> Full fleet tracking on the VehiCare Premium Plan.</span>
-              </li>
-            </ul>
-
-            <div class="fleet-actions">
-              <button type="button" class="btn btn-secondary js-download-trigger">
-                Download Android App &darr;
-              </button>
-            </div>
-          </div>
-
-          <!-- Dual-Phone Hardware Render: Home Command Dashboard & AI Consultation -->
-          <div class="fleet-showcase-visual">
-            <div
-              class="ecosystem-floating-frame"
-              id="ecosystemFrame"
-              role="button"
-              tabindex="0"
-              aria-label="Inspect dual-screen Home & AI Consultation showcase in full resolution"
-            >
-              <img
-                src="assets/screenshots/mockup-duo-hero.png"
-                alt="VehiCare Dual-Screen System: Home Diagnostic Condition (94% Health) & Model-Specific AI Consultation"
-                class="ecosystem-floating-img"
-                width="750"
-                height="920"
-                loading="lazy"
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         5. HOW IT WORKS (Minimalist 3-Step Journey)
-         ==================================================================== -->
-    <section class="section section-subtle" id="how-it-works">
-      <div class="container">
-        <div class="section-head-minimal reveal-on-scroll">
-          <span class="kicker">How It Works</span>
-          <h2 class="section-title">From an unfamiliar symptom to a clear repair plan.</h2>
-          <p class="section-lead">
-            A simple three-step journey to resolve mechanical uncertainty before visiting a repair workshop.
-          </p>
-        </div>
-
-        <div class="steps-minimal-grid reveal-on-scroll">
-          <div class="step-minimal-col">
-            <div class="step-minimal-num">01</div>
-            <h3 class="step-minimal-title">Profile Your Ride</h3>
-            <p class="step-minimal-desc">
-              Add your car, motorcycle, or bicycle with make, model, and year to establish customized service thresholds matching your vehicle's mechanical specifications.
-            </p>
-          </div>
-
-          <div class="step-minimal-col">
-            <div class="step-minimal-num">02</div>
-            <h3 class="step-minimal-title">Describe the Concern</h3>
-            <p class="step-minimal-desc">
-              Enter what you hear, feel, or observe—or leverage multimodal mobile input: record an engine sound clip or capture a photo of worn parts in the Android app.
-            </p>
-          </div>
-
-          <div class="step-minimal-col">
-            <div class="step-minimal-num">03</div>
-            <h3 class="step-minimal-title">Review Structured Guidance</h3>
-            <p class="step-minimal-desc">
-              Receive probable mechanical causes, safety urgency classification (Routine, Due Soon, Immediate Attention), and ballpark cost estimates before booking repairs.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         6. PLANS & GARAGE CAPACITY (Minimalist 2-Column SaaS Pricing)
-         ==================================================================== -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-head-minimal text-center reveal-on-scroll">
-          <span class="kicker">Plans &amp; Garage Capacity</span>
-          <h2 class="section-title mx-auto">Transparent garage tiers. Free to start.</h2>
-          <p class="section-lead mx-auto">
-            Use VehiCare for free with your primary daily vehicle. Upgrade inside the Android app when you manage a fleet of multiple rides.
-          </p>
-        </div>
-
-        <div class="pricing-minimal-grid reveal-on-scroll" role="radiogroup" aria-label="Garage Capacity Plans">
-          <!-- Free Plan -->
-          <div
-            class="pricing-plan-card"
-            id="pricingCardFree"
-            role="radio"
-            aria-checked="false"
-            tabindex="0"
-            data-plan="free"
-            aria-label="Free Plan for single ride"
-          >
-            <div class="pricing-plan-header">
-              <div class="pricing-card-top-row">
-                <span class="pricing-pill">Single Ride</span>
-                <span class="pricing-radio-dot" aria-hidden="true"></span>
-              </div>
-              <h3 class="pricing-plan-title">Free Plan</h3>
-              <p class="pricing-plan-desc">For individual owners who want structured diagnostic guidance and overdue service tracking.</p>
-            </div>
-
-            <div class="pricing-num-row">
-              <span class="pricing-amount">&#8369;0</span>
-              <span class="pricing-unit">free forever &bull; 1 active profile</span>
-            </div>
-
-            <ul class="pricing-bullet-list">
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>1 Active Vehicle Profile</strong> (Motorcycle, Car, or Bicycle)</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Model-Specific AI Consultation</strong> and service intervals</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Health Score &amp; Overdue Checks</strong> (Brakes, Engine, Electrics)</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Beginner's 3-Step Maintenance Overview</strong></span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Local Repair Shop Discovery</strong></span>
-              </li>
-            </ul>
-
-            <div class="pricing-plan-footer">
-              <button type="button" class="btn btn-secondary btn-full js-download-trigger" id="pricingBtnFree">
-                Download Free APK
-              </button>
-            </div>
-          </div>
-
-          <!-- Premium Plan -->
-          <div
-            class="pricing-plan-card is-selected"
-            id="pricingCardPremium"
-            role="radio"
-            aria-checked="true"
-            tabindex="0"
-            data-plan="premium"
-            aria-label="Premium Garage for up to 5 protected profiles"
-          >
-            <div class="pricing-plan-header">
-              <div class="pricing-card-top-row">
-                <span class="pricing-pill pricing-pill-featured">Most Popular &bull; Multi-Ride</span>
-                <span class="pricing-radio-dot" aria-hidden="true"></span>
-              </div>
-              <h3 class="pricing-plan-title">Premium Garage</h3>
-              <p class="pricing-plan-desc">For riders and households managing multiple motorcycles, cars, and trail bikes.</p>
-            </div>
-
-            <div class="pricing-num-row">
-              <span class="pricing-amount">&#8369;149</span>
-              <span class="pricing-unit">/ month &bull; 5 protected profiles</span>
-            </div>
-
-            <ul class="pricing-bullet-list">
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Up to 5 Protected Vehicle Profiles</strong> with instant context switching</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Multimodal Acoustic Sound Recording</strong> for engine knocks</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Camera Part Wear Detection</strong> for brake pads and tires</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Searchable Activity History</strong> with AI consultation summaries</span>
-              </li>
-              <li>
-                <span class="pricing-check-icon" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="pricing-bullet-text"><strong>Isolated Service Logs</strong> per vehicle with odometer tracking</span>
-              </li>
-            </ul>
-
-            <div class="pricing-plan-footer">
-              <button type="button" class="btn btn-primary btn-full js-download-trigger" id="pricingBtnPremium">
-                Download APK (Includes Premium Preview)
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         7. ANDROID APK DOWNLOAD HUB
-         ==================================================================== -->
-    <section class="section section-subtle" id="download">
-      <div class="container">
-        <div class="download-minimal-row reveal-on-scroll">
-          <div class="download-minimal-copy">
-            <span class="kicker">Android Application</span>
-            <h2 class="section-title">Carry VehiCare in your pocket.</h2>
-            <p class="section-lead">
-              Experience real-time acoustic knock detection, camera wear analysis, and local mechanic discovery on your Android device. Signed release APK available directly on GitHub.
-            </p>
-
-            <div class="download-btn-group">
-              <button type="button" class="btn btn-primary js-download-trigger">
-                Download Android APK (136.3 MB) &darr;
-              </button>
-              <a
-                href="https://github.com/andweigo/VehiCare/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                View on GitHub &nearr;
               </a>
             </div>
+          </div>
 
-            <p class="download-build-note">
-              Release Status: <span id="apkStatusLabel">Official Release v1.0.0 (Verified APK)</span>
+          <div
+            class="hero-panel-right"
+            id="heroMockupFrame"
+            role="button"
+            tabindex="0"
+            aria-label="Inspect VehiCare Android dashboard screen"
+          >
+            <img
+              src="assets/screenshots/mockup-home.png"
+              alt="VehiCare Android app displaying real-time vehicle health gauge and diagnostic shortcut"
+              class="hero-phone"
+              width="380"
+              height="760"
+              loading="eager"
+            >
+
+            <div class="hero-corner-cutout" aria-hidden="true">
+              <span>DIAGNOSE YOUR RIDE<br>WITH CLARITY</span>
+            </div>
+          </div>
+
+          <!-- Center Circular Rotating Scroll Stamp -->
+          <a href="#mission" class="scroll-stamp" aria-label="Scroll to VehiCare overview">
+            <svg viewBox="0 0 120 120" class="stamp-ring" aria-hidden="true">
+              <defs>
+                <path id="heroStampPath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text>
+                <textPath href="#heroStampPath" startOffset="0%">DIAGNOSE &bull; MAINTAIN &bull; REPAIR &bull; </textPath>
+              </text>
+            </svg>
+            <span class="stamp-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M6 13l6 6 6-6"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. EDITORIAL MISSION STATEMENT
+         ==================================================================== -->
+    <section class="section-mission" id="mission">
+      <div class="container mission-inner reveal">
+        <p class="eyebrow">OUR MISSION</p>
+        <h2 class="mission-title">
+          We provide a clear, practical,<br>
+          and reliable vehicle companion.
+        </h2>
+        <p class="mission-sub">
+          Understand mechanical symptoms, track preventive care, and prepare for repairs across cars, motorcycles, and bicycles—in English, Filipino, or Taglish.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ALTERNATING VISUAL SPOTLIGHTS
+         ==================================================================== -->
+    <section class="section-spotlights" id="spotlight">
+      <div class="container">
+        <div class="spotlight-row reveal">
+          <div
+            class="stage-box stage-gray js-zoom-trigger"
+            data-src="assets/screenshots/mockup-ai-consultation.png"
+            data-caption="VehiCare AI Diagnostic Assistant — text, photo, audio, and video symptom analysis"
+            role="button"
+            tabindex="0"
+            aria-label="Inspect AI diagnostic chat screen"
+          >
+            <img
+              src="assets/screenshots/mockup-ai-consultation.png"
+              alt="VehiCare AI diagnostic chat screen"
+              class="stage-phone"
+              width="320"
+              height="640"
+            >
+          </div>
+
+          <div class="spotlight-copy">
+            <p class="eyebrow">DIAGNOSTICS</p>
+            <h2 class="spotlight-title">Multimodal &amp; Honest</h2>
+            <p class="spotlight-text">
+              Describe an issue or attach photos, abnormal engine sounds, and short videos. VehiCare separates reported symptoms from observed evidence and flags critical brake, steering, or fuel risks for certified mechanics.
+            </p>
+          </div>
+        </div>
+
+        <div class="spotlight-row spotlight-reverse reveal">
+          <div class="spotlight-copy">
+            <p class="eyebrow">MAINTENANCE</p>
+            <h2 class="spotlight-title">Proactive &amp; Cost-Clear</h2>
+            <p class="spotlight-text">
+              Monitor live vehicle health scores, log completed servicing, and view realistic Philippine Peso (PHP) parts and labor estimates alongside beginner-friendly inspection guides.
             </p>
           </div>
 
-          <!-- Minimalist Specs Grid -->
-          <div class="download-specs-grid" aria-label="Application Specifications">
-            <div class="spec-grid-item">
-              <span class="spec-grid-label">Platform</span>
-              <span class="spec-grid-val">Android 8.0 (Oreo)+</span>
-            </div>
-            <div class="spec-grid-item">
-              <span class="spec-grid-label">Architecture</span>
-              <span class="spec-grid-val">arm64-v8a / armeabi-v7a</span>
-            </div>
-            <div class="spec-grid-item">
-              <span class="spec-grid-label">Format</span>
-              <span class="spec-grid-val">Standalone APK (136 MB)</span>
-            </div>
-            <div class="spec-grid-item">
-              <span class="spec-grid-label">Sensors</span>
-              <span class="spec-grid-val">Microphone &bull; Camera</span>
-            </div>
+          <div
+            class="stage-box stage-orange js-zoom-trigger"
+            data-src="assets/screenshots/mockup-maintenance.png"
+            data-caption="VehiCare Maintenance Center — health scores, due checks, and inspection guides"
+            role="button"
+            tabindex="0"
+            aria-label="Inspect Maintenance Center screen"
+          >
+            <img
+              src="assets/screenshots/mockup-maintenance.png"
+              alt="VehiCare maintenance tracking screen"
+              class="stage-phone"
+              width="320"
+              height="640"
+            >
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         8. TECHNICAL FAQ (Minimalist Accordions)
+         4. OUR SERVICES / CAPABILITIES (Brittocharette Editorial 2-Col Split)
          ==================================================================== -->
-    <section class="section" id="faq">
+    <section class="section-services" id="features">
       <div class="container">
-        <div class="section-head-minimal reveal-on-scroll">
-          <span class="kicker">Technical FAQ</span>
-          <h2 class="section-title">Clear answers about VehiCare.</h2>
-          <p class="section-lead">
-            Details on diagnostic scope, safety boundaries, and application release architecture.
-          </p>
+        <div class="services-grid reveal">
+          <!-- Left: Editorial Heading + Sculpted Top-Left-Notched Visual -->
+          <div class="services-left">
+            <h2 class="services-heading">Our Services</h2>
+            <p class="services-intro">
+              VehiCare brings AI symptom triage, preventive maintenance, and local workshop discovery into one clear Android app tailored to your exact ride.
+            </p>
+
+            <div
+              class="services-visual js-zoom-trigger"
+              data-src="assets/screenshots/mockup-duo-hero.png"
+              data-caption="VehiCare Home Health Dashboard and AI Diagnostic Assistant"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect VehiCare mobile app overview"
+            >
+              <span class="services-corner-notch" aria-hidden="true"></span>
+              <img
+                src="assets/screenshots/mockup-duo-hero.png"
+                alt="VehiCare mobile dashboard and AI chat interface"
+                class="services-img"
+                width="420"
+                height="500"
+              >
+            </div>
+          </div>
+
+          <!-- Right: 4 Clean Stacked Uppercase Services -->
+          <div class="services-list">
+            <article class="service-item">
+              <h3>AI SYMPTOM TRIAGE</h3>
+              <p>Submit text, photos, engine audio, or short videos to uncover likely causes, severity levels, and clear next steps before visiting a workshop.</p>
+            </article>
+
+            <article class="service-item">
+              <h3>STEP-BY-STEP REPAIR GUIDES</h3>
+              <p>Follow beginner-friendly instructions complete with required tools, safety precautions, visual checkpoints, and post-repair verification steps.</p>
+            </article>
+
+            <article class="service-item">
+              <h3>HEALTH &amp; MAINTENANCE TRACKING</h3>
+              <p>Keep dynamic health scores synced with your recent diagnoses, track due-soon checks, and review realistic Philippine Peso (PHP) repair budgets.</p>
+            </article>
+
+            <article class="service-item">
+              <h3>NEARBY REPAIR SHOP LOCATOR</h3>
+              <p>Locate verified car, motorcycle, and bicycle mechanics near your location with distance estimates, map directions, and contact details.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. SCULPTURAL CENTER-NOTCH SHOWCASE (One Garage, Three Rides)
+         ==================================================================== -->
+    <section class="section-vehicles" id="vehicles">
+      <div class="container">
+        <div class="arch-band reveal">
+          <div class="arch-wing">
+            <div
+              class="arch-media js-zoom-trigger"
+              data-src="assets/screenshots/mockup-home.png"
+              data-caption="Active vehicle health speedometer and instant diagnosis launcher"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Vehicle Health screen"
+            >
+              <img src="assets/screenshots/mockup-home.png" alt="VehiCare vehicle health screen" width="260" height="520">
+            </div>
+            <div class="arch-caption">
+              <strong>Cars &amp; Motorcycles</strong>
+              <span>ENGINE, BRAKES &amp; ELECTRICAL</span>
+            </div>
+          </div>
+
+          <div class="arch-center">
+            <h2 class="arch-title">ONE GARAGE<br>THREE RIDES</h2>
+
+            <div class="ride-trio" aria-label="Supported vehicle types">
+              <div class="ride-tile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                  <circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+                </svg>
+                <span>Cars</span>
+              </div>
+              <div class="ride-tile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17h4l3-6h-5l-2-4H8"/><path d="M5 17l4-7h4"/>
+                </svg>
+                <span>Motorcycles</span>
+              </div>
+              <div class="ride-tile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5L9 11h4l2 6.5"/><path d="m14 11-4-5-3 3"/>
+                </svg>
+                <span>Bicycles</span>
+              </div>
+            </div>
+
+            <p class="arch-desc">
+              Switch effortlessly between your vehicles. Every profile keeps isolated diagnostic history, health scores, and tailored repair guidance.
+            </p>
+          </div>
+
+          <div class="arch-wing">
+            <div
+              class="arch-media js-zoom-trigger"
+              data-src="assets/screenshots/mockup-maintenance.png"
+              data-caption="Maintenance checklist and category inspection guides"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect maintenance interface"
+            >
+              <img src="assets/screenshots/mockup-maintenance.png" alt="VehiCare maintenance interface" width="260" height="520">
+            </div>
+            <div class="arch-caption">
+              <strong>Bicycles &amp; Daily Fleets</strong>
+              <span>DRIVETRAIN, DISCS &amp; UPKEEP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. PLANS (Clean Comparison + Single Unified App Download CTA)
+         ==================================================================== -->
+    <section class="section-plans" id="plans">
+      <div class="container">
+        <div class="center-head reveal">
+          <p class="eyebrow">PLANS</p>
+          <h2 class="section-title">Start free. Scale your garage.</h2>
+          <p class="section-sub">Both plans live inside the same Android app—upgrade anytime using GCash or Card.</p>
         </div>
 
-        <div class="faq-minimal-list reveal-on-scroll">
-          <details class="faq-minimal-item" open>
-            <summary class="faq-minimal-summary">
-              <span>Is VehiCare AI a replacement for a qualified mechanic?</span>
-              <span class="faq-minimal-icon" aria-hidden="true">+</span>
+        <div class="plans-split reveal">
+          <article class="plan-box">
+            <div class="plan-top">
+              <h3>Free</h3>
+              <p>Single-vehicle diagnostics &amp; upkeep.</p>
+            </div>
+            <div class="plan-price">
+              <span class="price-big">&#8369;0</span>
+              <span class="price-note">forever</span>
+            </div>
+            <ul class="plan-points">
+              <li>1 active vehicle profile</li>
+              <li>20 AI consultations per month</li>
+              <li>Text, photo, audio &amp; video symptom inputs</li>
+              <li>Maintenance reminders &amp; repair shop map</li>
+              <li>English, Filipino &amp; Taglish support</li>
+            </ul>
+          </article>
+
+          <article class="plan-box plan-box-dark">
+            <div class="plan-top">
+              <h3>Premium Garage</h3>
+              <p>Built for multi-vehicle households.</p>
+            </div>
+            <div class="plan-price">
+              <span class="price-big">&#8369;149</span>
+              <span class="price-note">/ month &middot; &#8369;1,490 / year</span>
+            </div>
+            <ul class="plan-points">
+              <li>Up to 5 vehicles (cars, motorcycles &amp; bicycles)</li>
+              <li>100 AI consultations per month</li>
+              <li>Higher photo, audio &amp; video upload limits</li>
+              <li>Per-vehicle health scores &amp; repair history</li>
+              <li>In-app upgrade via GCash or Card</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="plans-cta-bar reveal">
+          <button type="button" class="pill-btn pill-orange js-download-trigger">
+            Download Android APK (v1.0.0)
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </button>
+          <p class="plans-cta-note">Includes Guest Mode and Free Plan immediately on install.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. MINIMAL NUMBERED FAQ
+         ==================================================================== -->
+    <section class="section-faq" id="faq">
+      <div class="container container-narrow">
+        <div class="center-head reveal">
+          <p class="eyebrow">FAQS</p>
+          <h2 class="section-title">Frequently<br>asked questions</h2>
+          <p class="section-sub">Straight answers to the most common questions about VehiCare.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">01</span>
+              <span class="faq-q">Does VehiCare replace a certified mechanic?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="faq-minimal-content">
-              <p><strong>No.</strong> VehiCare is an educational pre-workshop triage assistant designed to help owners understand symptoms, assess urgency, and plan repair costs.</p>
-              <p>For safety-critical concerns such as brake failure, fuel leaks, suspension collapse, or severe electrical shorts, always seek physical inspection from a certified mechanic.</p>
+            <div class="faq-body">
+              <p>No. VehiCare provides preliminary diagnostic guidance, estimated repair costs in PHP, and beginner-friendly DIY instructions. For safety-critical brake, steering, fuel, or electrical faults, it recommends professional inspection and points you to nearby shops.</p>
             </div>
           </details>
 
-          <details class="faq-minimal-item">
-            <summary class="faq-minimal-summary">
-              <span>Which vehicle types are supported in VehiCare?</span>
-              <span class="faq-minimal-icon" aria-hidden="true">+</span>
+          <details class="faq-row" open>
+            <summary>
+              <span class="faq-num">02</span>
+              <span class="faq-q">Which vehicles are supported?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="faq-minimal-content">
-              <p>VehiCare organizes vehicles using a normalized 4-tier database catalog (Category &rarr; Brand &rarr; Model &rarr; Year &rarr; Variant) across three major classifications:</p>
-              <ul class="faq-inline-list">
-                <li><strong>Motorcycles &amp; Scooters:</strong> Tailored for single and twin cylinders (e.g., Yamaha Sniper 150, Vespa Sprint 150, Honda Click 125i) with wet-clutch 4T JASO MA2 oil thresholds and 25–35 mm chain tension tracking.</li>
-                <li><strong>Passenger Cars &amp; SUVs:</strong> Tailored for OBD-II emission fault codes (Check Engine codes), 12V battery sulfation/parasitic drain, and hydraulic master cylinder maintenance (e.g., Honda Civic 1.5T, Toyota Corolla Altis).</li>
-                <li><strong>Bicycles &amp; MTBs:</strong> Tailored for hydraulic mineral oil bleeds, 0.5%–0.75% chain elongation stretch limits, and rear derailleur indexing (e.g., Trek Marlin 7, Specialized Rockhopper).</li>
-              </ul>
+            <div class="faq-body">
+              <p>VehiCare is designed specifically for cars, motorcycles, and bicycles. Free accounts track 1 vehicle, while Premium Garage supports up to 5 separate vehicle profiles with isolated health scores and maintenance records.</p>
             </div>
           </details>
 
-          <details class="faq-minimal-item">
-            <summary class="faq-minimal-summary">
-              <span>How does multimodal concern submission work in the app?</span>
-              <span class="faq-minimal-icon" aria-hidden="true">+</span>
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">03</span>
+              <span class="faq-q">What diagnostic inputs can I upload?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="faq-minimal-content">
-              <p>VehiCare's dedicated Node.js AI microservice, powered by <strong>Google Gemini 3.8 Flash</strong>, evaluates 4 distinct input modalities:</p>
-              <ul class="faq-inline-list">
-                <li><strong>Text:</strong> Natural automotive language input with bilingual English and Filipino / Taglish conversational parsing.</li>
-                <li><strong>Acoustic Audio:</strong> Sound clip recording evaluated by our dedicated vehicle sound validation service to identify mechanical knocks, valve clicks, and bearing whines while ignoring speech and street noise.</li>
-                <li><strong>High-Res Photos:</strong> Inspection of brake friction pads, tire tread wear, and fluid leaks, paired with visual vehicle category mismatch verification.</li>
-                <li><strong>Video Clips:</strong> Up to 30-second clips for observing dynamic motion, belt slip, and exhaust smoke discoloration over time.</li>
-              </ul>
+            <div class="faq-body">
+              <p>You can describe symptoms in English, Filipino, or Taglish, and attach photos of leaks or warning indicators, audio recordings of unusual engine or brake sounds, or short video clips.</p>
             </div>
           </details>
 
-          <details class="faq-minimal-item">
-            <summary class="faq-minimal-summary">
-              <span>What is the difference between Free and Premium plans?</span>
-              <span class="faq-minimal-icon" aria-hidden="true">+</span>
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">04</span>
+              <span class="faq-q">Can I try the app without signing up?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="faq-minimal-content">
-              <p>The <strong>Free Plan (&#8369;0 free forever)</strong> includes 1 active vehicle profile with standard AI symptom triage, urgent health score monitoring, and nearby repair shop discovery.</p>
-              <p>The <strong>Premium Plan (&#8369;149 / month or &#8369;1,490 / year)</strong> expands garage capacity to 5 protected vehicle profiles with instant context switching, acoustic audio knock analysis, camera part wear detection, video diagnostics, and searchable activity history with AI summaries.</p>
+            <div class="faq-body">
+              <p>Yes. Guest Mode lets you try VehiCare right away. Signing in with Google or email OTP saves your garage, past diagnostics, and maintenance history permanently.</p>
             </div>
           </details>
 
-          <details class="faq-minimal-item">
-            <summary class="faq-minimal-summary">
-              <span>How do I install the standalone APK on Android?</span>
-              <span class="faq-minimal-icon" aria-hidden="true">+</span>
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">05</span>
+              <span class="faq-q">What Android device is required?</span>
+              <span class="faq-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="faq-minimal-content">
-              <p>Tap <strong>Download APK</strong> to fetch <code>app-release.apk</code> (136.3 MB) from GitHub Releases. Open the downloaded file, allow <em>"Install unknown apps"</em> for your browser if prompted by Android, and tap <strong>Install</strong>.</p>
+            <div class="faq-body">
+              <p>Any Android smartphone running Android 7.0 (API 24) or higher, with Android 12+ recommended for smoother camera, audio, and video uploads.</p>
             </div>
           </details>
         </div>
@@ -1157,252 +517,219 @@
     </section>
 
     <!-- ====================================================================
-         9. CONTACT & BETA TESTING FORM
+         8. COMPACT CONTACT STRIP
          ==================================================================== -->
-    <section class="section section-subtle" id="contact">
-      <div class="container contact-minimal-grid">
-        <div class="contact-minimal-copy reveal-on-scroll">
-          <span class="kicker">Contact &amp; Testing</span>
-          <h2 class="section-title">Connect with the team.</h2>
-          <p class="section-lead">
-            Interested in testing the Android beta, providing feedback on diagnostic accuracy, or discussing workshop integrations? Send us a message.
+    <section class="section-contact" id="contact">
+      <div class="container contact-grid reveal">
+        <div class="contact-left">
+          <p class="eyebrow">CONTACT</p>
+          <h2 class="contact-title">HAVE A QUESTION?</h2>
+          <p class="contact-sub">
+            Reach the team directly or email <a href="mailto:vehicare0@gmail.com" class="text-link">vehicare0@gmail.com</a>.
           </p>
-
-          <div class="contact-direct-card">
-            <span class="direct-label">Direct Inbox Dispatch</span>
-            <p>Submissions are transmitted securely to our team at <a href="mailto:vehicare0@gmail.com" class="direct-email">vehicare0@gmail.com</a>. You will receive a direct reply to your email address.</p>
-          </div>
         </div>
 
-        <div class="contact-form-col reveal-on-scroll">
-          <div id="contactFeedbackBanner" class="form-banner" role="status" aria-live="polite" hidden></div>
-
-          <form id="contactForm" class="contact-form-minimal" novalidate>
-            <div class="form-group">
-              <label for="contactName" class="form-label">Name</label>
-              <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Alex Santos" autocomplete="name" required>
-              <span class="field-error" id="contactNameError" role="alert"></span>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="input-pair">
+            <div class="field">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Your name" required autocomplete="name">
+              <span class="field-err" id="contactNameError" role="alert"></span>
             </div>
-
-            <div class="form-group">
-              <label for="contactEmail" class="form-label">Email</label>
-              <input type="email" id="contactEmail" name="email" class="form-input" placeholder="alex@example.com" autocomplete="email" required>
-              <span class="field-error" id="contactEmailError" role="alert"></span>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+              <span class="field-err" id="contactEmailError" role="alert"></span>
             </div>
+          </div>
 
-            <div class="form-group">
-              <label for="contactVehicle" class="form-label">Primary Vehicle</label>
-              <select id="contactVehicle" name="vehicle" class="form-input" required>
-                <option value="" disabled selected>Select vehicle category...</option>
-                <option value="motorcycle">Motorcycle / Scooter</option>
-                <option value="car">Car / Sedan / SUV</option>
-                <option value="bicycle">Bicycle (Road / MTB / Commuter)</option>
-                <option value="fleet">Multiple Vehicles (Fleet / Garage)</option>
-              </select>
-              <span class="field-error" id="contactVehicleError" role="alert"></span>
-            </div>
+          <div class="field">
+            <label for="contactVehicle">Vehicle</label>
+            <select id="contactVehicle" name="vehicle" required>
+              <option value="">Select vehicle type</option>
+              <option value="Car / SUV">Car / SUV</option>
+              <option value="Motorcycle / Scooter">Motorcycle / Scooter</option>
+              <option value="Bicycle / MTB">Bicycle / MTB</option>
+              <option value="Multiple Vehicles">Multiple Vehicles</option>
+            </select>
+            <span class="field-err" id="contactVehicleError" role="alert"></span>
+          </div>
 
-            <div class="form-group">
-              <label for="contactMsg" class="form-label">Message</label>
-              <textarea id="contactMsg" name="message" class="form-input" rows="4" placeholder="Describe your question or testing interest..." required></textarea>
-              <span class="field-error" id="contactMsgError" role="alert"></span>
-            </div>
+          <div class="field">
+            <label for="contactMsg">Message</label>
+            <textarea id="contactMsg" name="message" rows="3" placeholder="Write your message..." required></textarea>
+            <span class="field-err" id="contactMsgError" role="alert"></span>
+          </div>
 
-            <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-full">
-              Send Message to VehiCare &rarr;
-            </button>
-          </form>
+          <div id="contactFeedbackBanner" class="form-feedback" hidden aria-live="polite"></div>
+
+          <button type="submit" id="contactSubmitBtn" class="pill-btn pill-dark">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. VEHICARE RANDOM PILED TOPIC CLUSTER + STAMPS (Flush on Footer)
+         ==================================================================== -->
+    <section class="section-topic-strip" aria-label="VehiCare capabilities overview">
+      <div class="container">
+        <div class="topic-pile-stage" id="topicPileStage">
+          <!-- Dark Circular Stamp 1 -->
+          <a href="#features" class="pile-item pile-stamp pile-stamp-dark" data-kind="circle" data-zone="left" aria-label="Explore VehiCare services">
+            <svg viewBox="0 0 120 120" class="stamp-ring stamp-ring-light" aria-hidden="true">
+              <defs>
+                <path id="pileStamp1" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text>
+                <textPath href="#pileStamp1" startOffset="0%">DIAGNOSE &bull; MAINTAIN &bull; REPAIR &bull; </textPath>
+              </text>
+            </svg>
+            <span class="pile-stamp-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+          </a>
+
+          <!-- Light Outlined Circular Stamp 2 -->
+          <a href="#vehicles" class="pile-item pile-stamp pile-stamp-light" data-kind="circle" data-zone="mid-left" aria-label="Supported vehicles overview">
+            <svg viewBox="0 0 120 120" class="stamp-ring" aria-hidden="true">
+              <defs>
+                <path id="pileStamp2" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text>
+                <textPath href="#pileStamp2" startOffset="0%">CARS &bull; MOTOS &bull; BICYCLES &bull; </textPath>
+              </text>
+            </svg>
+            <span class="pile-stamp-icon pile-stamp-icon-dark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 12 16 8"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+              </svg>
+            </span>
+          </a>
+
+          <!-- Dark Circular Stamp 3 (Download Trigger) -->
+          <button type="button" class="pile-item pile-stamp pile-stamp-dark js-download-trigger" data-kind="circle" data-zone="right" aria-label="Download VehiCare Android APK">
+            <svg viewBox="0 0 120 120" class="stamp-ring stamp-ring-light" aria-hidden="true">
+              <defs>
+                <path id="pileStamp3" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text>
+                <textPath href="#pileStamp3" startOffset="0%">GET VEHICARE &bull; ANDROID APP &bull; </textPath>
+              </text>
+            </svg>
+            <span class="pile-stamp-icon pile-stamp-accent" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+            </span>
+          </button>
+
+          <!-- VehiCare Topic Pills -->
+          <a href="#spotlight" class="pile-item topic-cap cap-outline" data-kind="pill">AI DIAGNOSTICS</a>
+          <a href="#spotlight" class="pile-item topic-cap cap-dark" data-kind="pill">ENGINE SOUNDS</a>
+          <a href="#features" class="pile-item topic-cap cap-outline" data-kind="pill">REPAIR GUIDES</a>
+          <a href="#spotlight" class="pile-item topic-cap cap-orange" data-kind="pill">PHP COST ESTIMATES</a>
+          <a href="#vehicles" class="pile-item topic-cap cap-outline" data-kind="pill">HEALTH SCORE</a>
+          <a href="#features" class="pile-item topic-cap cap-dark" data-kind="pill">NEARBY SHOPS</a>
+          <a href="#vehicles" class="pile-item topic-cap cap-outline" data-kind="pill">MULTI-VEHICLE</a>
+          <a href="#faq" class="pile-item topic-cap cap-dark" data-kind="pill">ENGLISH &middot; TAGLISH</a>
+          <a href="#spotlight" class="pile-item topic-cap cap-orange" data-kind="pill">PHOTO &amp; VIDEO AI</a>
+          <a href="#features" class="pile-item topic-cap cap-outline" data-kind="pill">PREVENTIVE CARE</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ====================================================================
-       SITE FOOTER
+       ARCHITECTURAL DARK FOOTER (3-Column Info Row + Star Mega Wordmark)
        ==================================================================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#top" class="brand">
-            <span class="brand-icon">
-              <img src="assets/logo.png" alt="" width="28" height="28">
-            </span>
-            <span class="brand-text">Vehi<span class="brand-accent">Care</span></span>
-          </a>
-          <p class="footer-desc">
-            Intelligent multi-vehicle mechanical diagnostics and maintenance assistance system for cars, motorcycles, and bicycles.
-          </p>
-          <p class="footer-tagline">Driving Smarter. Diagnosing Faster. Maintaining Better.</p>
+      <div class="footer-info-row">
+        <p class="footer-note">
+          We invite you to install VehiCare<br>
+          and test it on your everyday ride.
+        </p>
+
+        <div class="footer-nav-center">
+          <a href="#features">Services</a>
+          <a href="#vehicles">Vehicles</a>
+          <a href="#plans">Plans</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
         </div>
 
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <div class="footer-links">
-            <a href="#features">Capabilities</a>
-            <a href="#experience">App Interface</a>
-            <a href="#vehicles">Supported Vehicles</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#pricing">Garage Plans</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Tools &amp; Settings</h4>
-          <div class="footer-links">
-            <a href="#download">Download APK</a>
-            <a href="#faq">Technical FAQ</a>
-            <a href="#contact">Contact Team</a>
-            <button type="button" id="geminiConfigOpenBtn" class="footer-link-btn">
-              Configure AI Key &nearr;
-            </button>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Repository</h4>
-          <div class="footer-links">
-            <a href="https://github.com/andweigo/VehiCare" target="_blank" rel="noopener noreferrer">GitHub Project &nearr;</a>
-            <a href="https://github.com/andweigo/VehiCare/releases/latest" target="_blank" rel="noopener noreferrer">Latest Release &nearr;</a>
-            <a href="DESIGN.md" target="_blank" rel="noopener noreferrer">Design System &nearr;</a>
-          </div>
-        </div>
+        <p class="footer-copy-right">
+          &copy; <span id="copyrightYear">2026</span> VehiCare<br>
+          All Rights Reserved
+        </p>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; <span id="copyrightYear">2026</span> VehiCare. All rights reserved.</span>
-        <span>Informational triage tool &bull; Consult a certified mechanic for physical inspections.</span>
-        <a href="#top" id="backToTopBtn" class="back-to-top">&uarr; Back to top</a>
+      <div class="footer-wordmark-row" aria-hidden="true">
+        <span class="footer-mega">VEHICARE</span>
+        <span class="footer-star">&#10022;</span>
+        <span class="footer-mega">APP</span>
       </div>
     </div>
   </footer>
 
   <!-- ====================================================================
-       MODALS
+       APK DOWNLOAD MODAL
        ==================================================================== -->
-  <!-- 1. Screenshot Lightbox Modal -->
-  <div id="lightboxModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Screenshot Inspection" aria-hidden="true">
-    <div class="modal-content lightbox-box">
-      <button type="button" id="lightboxClose" class="modal-close" aria-label="Close image inspection">&times;</button>
-      <img id="lightboxImg" class="lightbox-img" src="assets/screenshots/mockup-maintenance.png" alt="Enlarged application screenshot">
-      <div id="lightboxCaption" class="lightbox-caption"></div>
-    </div>
-  </div>
-
-  <!-- 2. Android APK Download Modal -->
-  <div id="downloadModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle" aria-hidden="true">
-    <div class="modal-content download-box">
-      <button type="button" id="downloadClose" class="modal-close" aria-label="Close download dialog">&times;</button>
-      <span class="kicker">Official Android Release</span>
-      <h3 id="downloadModalTitle" class="modal-heading">Download VehiCare Android App</h3>
-      <p class="modal-subtext">
-        Install the official VehiCare Android application to access real-time acoustic knock analysis, camera wear detection, and offline triage on your phone.
-      </p>
-
-      <div class="apk-download-card">
-        <div class="apk-version-tag">OFFICIAL RELEASE v1.0.0</div>
-        <div class="apk-meta-row">
-          <span>Size: <strong>136.3 MB</strong></span> &bull;
-          <span>Package: <strong>app-release.apk</strong></span> &bull;
-          <span>Min OS: <strong>Android 8.0+</strong></span>
-        </div>
-        <div class="apk-btn-stack">
-          <a
-            href="https://github.com/andweigo/VehiCare/releases/latest/download/app-release.apk"
-            class="btn btn-primary btn-full"
-            id="directApkBtn"
-          >
-            Download APK (136 MB) &darr;
-          </a>
-          <a
-            href="https://github.com/andweigo/VehiCare/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary btn-full btn-sm"
-          >
-            View Release on GitHub &nearr;
-          </a>
-        </div>
-      </div>
-
-      <div class="apk-install-guide">
-        <h4>Quick 3-Step Android Installation:</h4>
-        <ol>
-          <li>Tap <strong>Download APK</strong> and save the file to your Android device.</li>
-          <li>Tap the downloaded file in your browser notifications or Files app.</li>
-          <li>When prompted, allow <em>"Install unknown apps"</em> in Android Settings, then tap <strong>Install</strong>.</li>
-        </ol>
-      </div>
-
-      <div class="modal-footer-end">
-        <button type="button" id="downloadDismissBtn" class="btn btn-secondary btn-sm">
-          Done
+  <div id="downloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="downloadModalTitle">Download VehiCare APK</h3>
+        <button type="button" id="downloadClose" class="close-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- 3. Gemini API Key / AI Diagnostics Configuration Modal -->
-  <div id="geminiConfigModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="geminiConfigModalTitle" aria-hidden="true">
-    <div class="modal-content ai-modal-box">
-      <button type="button" id="geminiConfigClose" class="modal-close" aria-label="Close AI configuration dialog">&times;</button>
-      <span class="kicker">AI Engine Configuration</span>
-      <h3 id="geminiConfigModalTitle" class="modal-heading">Google Gemini Diagnostics Key</h3>
-      <p class="modal-subtext">
-        VehiCare integrates with Google Gemini 2.5 Flash for advanced mechanical symptom analysis. You can provide your own API key, stored locally in your browser session.
+      <p class="modal-copy">
+        Official signed Android APK (v1.0.0 &middot; 136 MB). Compatible with Android 7.0 or higher.
       </p>
-
-      <div class="form-group">
-        <label for="geminiApiKeyInput" class="form-label">Gemini API Key</label>
-        <input
-          type="password"
-          id="geminiApiKeyInput"
-          class="form-input"
-          placeholder="AIzaSy..."
-          autocomplete="off"
-          spellcheck="false"
+      <ol class="modal-steps">
+        <li>Tap <strong>Download APK</strong> below to fetch the latest release.</li>
+        <li>Open the downloaded file on your Android smartphone.</li>
+        <li>Allow installation when prompted, then open VehiCare.</li>
+      </ol>
+      <div class="modal-actions">
+        <a
+          id="directApkBtn"
+          href="https://github.com/andweigo/VehiCare/releases/latest/download/app-release.apk"
+          class="pill-btn pill-orange pill-full"
+          download
         >
-        <span class="field-hint">Keys are saved locally in <code>localStorage</code> and never transmitted to our web servers.</span>
-      </div>
-
-      <div id="geminiConfigStatus" class="gemini-status-pill">
-        <span class="status-dot status-dot-live" aria-hidden="true"></span>
-        <span id="geminiStatusText">Default engine ready (Gemini 2.5 Flash)</span>
-      </div>
-
-      <div class="modal-actions-row">
-        <button type="button" id="geminiConfigSaveBtn" class="btn btn-primary btn-sm">
-          Save Configuration
-        </button>
-        <button type="button" id="geminiConfigTestBtn" class="btn btn-secondary btn-sm">
-          Test Key
-        </button>
+          Download APK (v1.0.0)
+        </a>
+        <button type="button" id="downloadDismissBtn" class="pill-btn pill-outline pill-full">Cancel</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Application Script -->
-  <script src="script.js"></script>
+  <!-- ====================================================================
+       SCREENSHOT LIGHTBOX
+       ==================================================================== -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="App screen preview" aria-hidden="true">
+    <div class="lightbox-box">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="lightbox-img">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
 
-<script>
-window.addEventListener('load', () => {
-  const elements = document.querySelectorAll('*');
-  const overflowing = [];
-  const winW = window.innerWidth;
-  elements.forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.right > winW + 1) {
-      overflowing.push({
-        tag: el.tagName,
-        id: el.id,
-        className: el.className,
-        right: Math.round(rect.right),
-        width: Math.round(rect.width)
-      });
-    }
-  });
-  console.log('OVERFLOW_REPORT:' + JSON.stringify(overflowing.slice(0, 15)));
-});
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
