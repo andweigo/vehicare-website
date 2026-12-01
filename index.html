@@ -46,6 +46,23 @@
       </a>
 
       <div class="header-right">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle-btn js-theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Toggle Light / Dark mode"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+
         <button type="button" class="pill-btn pill-dark js-download-trigger">
           Download App
         </button>
@@ -139,14 +156,19 @@
           <div
             class="hero-panel-right"
             id="heroMockupFrame"
+            data-light-src="assets/screenshots/app/dashboard-light.jpg"
+            data-dark-src="assets/screenshots/app/dashboard-dark.jpg"
+            data-src="assets/screenshots/app/dashboard-light.jpg"
             role="button"
             tabindex="0"
             aria-label="Inspect VehiCare Android dashboard screen"
           >
             <img
-              src="assets/screenshots/mockup-home.png"
+              src="assets/screenshots/app/dashboard-light.jpg"
+              data-light-src="assets/screenshots/app/dashboard-light.jpg"
+              data-dark-src="assets/screenshots/app/dashboard-dark.jpg"
               alt="VehiCare Android app displaying real-time vehicle health gauge and diagnostic shortcut"
-              class="hero-phone"
+              class="hero-phone phone-shot js-themed-shot"
               width="380"
               height="760"
               loading="eager"
@@ -201,16 +223,20 @@
         <div class="spotlight-row reveal">
           <div
             class="stage-box stage-gray js-zoom-trigger"
-            data-src="assets/screenshots/mockup-ai-consultation.png"
-            data-caption="VehiCare AI Diagnostic Assistant — text, photo, audio, and video symptom analysis"
+            data-light-src="assets/screenshots/app/ask-revy-light.jpg"
+            data-dark-src="assets/screenshots/app/ask-revy-dark.jpg"
+            data-src="assets/screenshots/app/ask-revy-light.jpg"
+            data-caption="Ask Revy — VehiCare's personal AI mechanic assistant with Quick, Balanced & Deep analysis"
             role="button"
             tabindex="0"
-            aria-label="Inspect AI diagnostic chat screen"
+            aria-label="Inspect Ask Revy diagnostic chat screen"
           >
             <img
-              src="assets/screenshots/mockup-ai-consultation.png"
-              alt="VehiCare AI diagnostic chat screen"
-              class="stage-phone"
+              src="assets/screenshots/app/ask-revy-light.jpg"
+              data-light-src="assets/screenshots/app/ask-revy-light.jpg"
+              data-dark-src="assets/screenshots/app/ask-revy-dark.jpg"
+              alt="VehiCare Ask Revy diagnostic chat screen"
+              class="stage-phone phone-shot js-themed-shot"
               width="320"
               height="640"
             >
@@ -236,19 +262,193 @@
 
           <div
             class="stage-box stage-orange js-zoom-trigger"
-            data-src="assets/screenshots/mockup-maintenance.png"
-            data-caption="VehiCare Maintenance Center — health scores, due checks, and inspection guides"
+            data-light-src="assets/screenshots/app/maintenance-light.jpg"
+            data-dark-src="assets/screenshots/app/maintenance-dark.jpg"
+            data-src="assets/screenshots/app/maintenance-light.jpg"
+            data-caption="VehiCare Maintenance Center — due soon tasks, diagnostic follow-ups, and category checklists"
             role="button"
             tabindex="0"
             aria-label="Inspect Maintenance Center screen"
           >
             <img
-              src="assets/screenshots/mockup-maintenance.png"
+              src="assets/screenshots/app/maintenance-light.jpg"
+              data-light-src="assets/screenshots/app/maintenance-light.jpg"
+              data-dark-src="assets/screenshots/app/maintenance-dark.jpg"
               alt="VehiCare maintenance tracking screen"
-              class="stage-phone"
+              class="stage-phone phone-shot js-themed-shot"
               width="320"
               height="640"
             >
+          </div>
+        </div>
+
+        <!-- LIGHT & DARK INTERFACE GALLERY -->
+        <div class="screen-gallery-block reveal" id="screens">
+          <div class="gallery-head">
+            <div>
+              <p class="eyebrow">LIGHT &amp; DARK MODE</p>
+              <h2 class="spotlight-title" style="margin-bottom:0;">Designed for day &amp; night drives</h2>
+            </div>
+            <div class="theme-segmented" role="group" aria-label="Preview app theme">
+              <button type="button" class="theme-seg-btn is-active" data-set-theme="light">Light Mode</button>
+              <button type="button" class="theme-seg-btn" data-set-theme="dark">Dark Mode</button>
+            </div>
+          </div>
+
+          <div class="screen-gallery-grid">
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/dashboard-light.jpg"
+              data-dark-src="assets/screenshots/app/dashboard-dark.jpg"
+              data-src="assets/screenshots/app/dashboard-light.jpg"
+              data-caption="Dashboard — real-time vehicle health gauge, active ride & Quick Access"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/dashboard-light.jpg"
+                  data-light-src="assets/screenshots/app/dashboard-light.jpg"
+                  data-dark-src="assets/screenshots/app/dashboard-dark.jpg"
+                  alt="VehiCare Dashboard screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Dashboard</figcaption>
+            </figure>
+
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/ask-revy-light.jpg"
+              data-dark-src="assets/screenshots/app/ask-revy-dark.jpg"
+              data-src="assets/screenshots/app/ask-revy-light.jpg"
+              data-caption="Ask Revy — conversational AI mechanic in English, Filipino, or Taglish"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/ask-revy-light.jpg"
+                  data-light-src="assets/screenshots/app/ask-revy-light.jpg"
+                  data-dark-src="assets/screenshots/app/ask-revy-dark.jpg"
+                  alt="VehiCare Ask Revy AI chat screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Ask Revy</figcaption>
+            </figure>
+
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/maintenance-light.jpg"
+              data-dark-src="assets/screenshots/app/maintenance-dark.jpg"
+              data-src="assets/screenshots/app/maintenance-light.jpg"
+              data-caption="Vehicle Maintenance — due tasks, urgent follow-ups, and categories"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/maintenance-light.jpg"
+                  data-light-src="assets/screenshots/app/maintenance-light.jpg"
+                  data-dark-src="assets/screenshots/app/maintenance-dark.jpg"
+                  alt="VehiCare Maintenance screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Maintenance</figcaption>
+            </figure>
+
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/health-light.jpg"
+              data-dark-src="assets/screenshots/app/health-dark.jpg"
+              data-src="assets/screenshots/app/health-light.jpg"
+              data-caption="Vehicle Health — live health score gauge and factor breakdown"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/health-light.jpg"
+                  data-light-src="assets/screenshots/app/health-light.jpg"
+                  data-dark-src="assets/screenshots/app/health-dark.jpg"
+                  alt="VehiCare Vehicle Health screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Vehicle Health</figcaption>
+            </figure>
+
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/guide-light.jpg"
+              data-dark-src="assets/screenshots/app/guide-dark.jpg"
+              data-src="assets/screenshots/app/guide-light.jpg"
+              data-caption="Step-by-Step Guide — verification checkpoints & live Ask Revy step help"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/guide-light.jpg"
+                  data-light-src="assets/screenshots/app/guide-light.jpg"
+                  data-dark-src="assets/screenshots/app/guide-dark.jpg"
+                  alt="VehiCare Step-by-Step Maintenance Guide screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Step-by-Step Guide</figcaption>
+            </figure>
+
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/repair-shops-light.jpg"
+              data-dark-src="assets/screenshots/app/repair-shops-dark.jpg"
+              data-src="assets/screenshots/app/repair-shops-light.jpg"
+              data-caption="Nearby Repair Shops — interactive map & verified local directory"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/repair-shops-light.jpg"
+                  data-light-src="assets/screenshots/app/repair-shops-light.jpg"
+                  data-dark-src="assets/screenshots/app/repair-shops-dark.jpg"
+                  alt="VehiCare Nearby Repair Shops map screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Repair Shops</figcaption>
+            </figure>
+
+            <figure
+              class="gallery-card js-zoom-trigger"
+              data-light-src="assets/screenshots/app/profile-light.jpg"
+              data-dark-src="assets/screenshots/app/profile-light.jpg"
+              data-src="assets/screenshots/app/profile-light.jpg"
+              data-caption="Account Profile — plan consultations, theme, language & preferences"
+              role="button"
+              tabindex="0"
+            >
+              <div class="gallery-phone-wrap">
+                <img
+                  src="assets/screenshots/app/profile-light.jpg"
+                  data-light-src="assets/screenshots/app/profile-light.jpg"
+                  data-dark-src="assets/screenshots/app/profile-light.jpg"
+                  alt="VehiCare Account Profile screen"
+                  class="phone-shot js-themed-shot"
+                  loading="lazy"
+                >
+              </div>
+              <figcaption>Account Profile</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -269,17 +469,21 @@
 
             <div
               class="services-visual js-zoom-trigger"
-              data-src="assets/screenshots/mockup-duo-hero.png"
-              data-caption="VehiCare Home Health Dashboard and AI Diagnostic Assistant"
+              data-light-src="assets/screenshots/app/repair-shops-light.jpg"
+              data-dark-src="assets/screenshots/app/repair-shops-dark.jpg"
+              data-src="assets/screenshots/app/repair-shops-light.jpg"
+              data-caption="Nearby Repair Shops — map locator with verified car, motorcycle, and bicycle mechanics"
               role="button"
               tabindex="0"
-              aria-label="Inspect VehiCare mobile app overview"
+              aria-label="Inspect Nearby Repair Shops map screen"
             >
               <span class="services-corner-notch" aria-hidden="true"></span>
               <img
-                src="assets/screenshots/mockup-duo-hero.png"
-                alt="VehiCare mobile dashboard and AI chat interface"
-                class="services-img"
+                src="assets/screenshots/app/repair-shops-light.jpg"
+                data-light-src="assets/screenshots/app/repair-shops-light.jpg"
+                data-dark-src="assets/screenshots/app/repair-shops-dark.jpg"
+                alt="VehiCare nearby repair shops map interface"
+                class="services-img phone-shot js-themed-shot"
                 width="420"
                 height="500"
               >
@@ -321,13 +525,23 @@
           <div class="arch-wing">
             <div
               class="arch-media js-zoom-trigger"
-              data-src="assets/screenshots/mockup-home.png"
-              data-caption="Active vehicle health speedometer and instant diagnosis launcher"
+              data-light-src="assets/screenshots/app/health-light.jpg"
+              data-dark-src="assets/screenshots/app/health-dark.jpg"
+              data-src="assets/screenshots/app/health-light.jpg"
+              data-caption="Vehicle Health — dynamic speedometer score, maintenance logs & diagnostic scans"
               role="button"
               tabindex="0"
               aria-label="Inspect Vehicle Health screen"
             >
-              <img src="assets/screenshots/mockup-home.png" alt="VehiCare vehicle health screen" width="260" height="520">
+              <img
+                src="assets/screenshots/app/health-light.jpg"
+                data-light-src="assets/screenshots/app/health-light.jpg"
+                data-dark-src="assets/screenshots/app/health-dark.jpg"
+                alt="VehiCare vehicle health screen"
+                class="phone-shot js-themed-shot"
+                width="260"
+                height="520"
+              >
             </div>
             <div class="arch-caption">
               <strong>Cars &amp; Motorcycles</strong>
@@ -368,13 +582,23 @@
           <div class="arch-wing">
             <div
               class="arch-media js-zoom-trigger"
-              data-src="assets/screenshots/mockup-maintenance.png"
-              data-caption="Maintenance checklist and category inspection guides"
+              data-light-src="assets/screenshots/app/guide-light.jpg"
+              data-dark-src="assets/screenshots/app/guide-dark.jpg"
+              data-src="assets/screenshots/app/guide-light.jpg"
+              data-caption="Step-by-Step Inspection Guide — checkpoints, tools & live Ask Revy help"
               role="button"
               tabindex="0"
-              aria-label="Inspect maintenance interface"
+              aria-label="Inspect Step-by-Step Guide interface"
             >
-              <img src="assets/screenshots/mockup-maintenance.png" alt="VehiCare maintenance interface" width="260" height="520">
+              <img
+                src="assets/screenshots/app/guide-light.jpg"
+                data-light-src="assets/screenshots/app/guide-light.jpg"
+                data-dark-src="assets/screenshots/app/guide-dark.jpg"
+                alt="VehiCare step-by-step maintenance guide interface"
+                class="phone-shot js-themed-shot"
+                width="260"
+                height="520"
+              >
             </div>
             <div class="arch-caption">
               <strong>Bicycles &amp; Daily Fleets</strong>

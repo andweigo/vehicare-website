@@ -6,6 +6,7 @@ const APP_CONFIG = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initMobileDrawer();
   initScrollSpy();
   initScrollReveal();
@@ -15,6 +16,84 @@ document.addEventListener('DOMContentLoaded', () => {
   initTopicPile();
   initCopyrightYear();
 });
+
+function initThemeToggle() {
+  const root = document.documentElement;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const toggleButtons = document.querySelectorAll('.js-theme-toggle');
+  const segButtons = document.querySelectorAll('[data-set-theme]');
+  const themedImages = document.querySelectorAll('.js-themed-shot');
+  const themedContainers = document.querySelectorAll('[data-light-src][data-dark-src]');
+
+  let currentTheme = 'light';
+  try {
+    const saved = localStorage.getItem('vehicare_site_theme');
+    if (saved === 'dark' || saved === 'light') {
+      currentTheme = saved;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      currentTheme = 'dark';
+    }
+  } catch (_) {}
+
+  function applyTheme(theme) {
+    currentTheme = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', currentTheme);
+    if (metaTheme) {
+      metaTheme.setAttribute('content', currentTheme === 'dark' ? '#0E0E12' : '#F4F4F1');
+    }
+
+    themedImages.forEach(img => {
+      const targetSrc = currentTheme === 'dark'
+        ? img.getAttribute('data-dark-src')
+        : img.getAttribute('data-light-src');
+      if (targetSrc && img.getAttribute('src') !== targetSrc) {
+        img.setAttribute('src', targetSrc);
+      }
+    });
+
+    themedContainers.forEach(el => {
+      const targetSrc = currentTheme === 'dark'
+        ? el.getAttribute('data-dark-src')
+        : el.getAttribute('data-light-src');
+      if (targetSrc) {
+        el.setAttribute('data-src', targetSrc);
+      }
+    });
+
+    toggleButtons.forEach(btn => {
+      const label = btn.querySelector('.theme-toggle-label');
+      if (label) label.textContent = currentTheme === 'dark' ? 'Light' : 'Dark';
+      btn.setAttribute(
+        'aria-label',
+        currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      );
+    });
+
+    segButtons.forEach(btn => {
+      const isMatch = btn.getAttribute('data-set-theme') === currentTheme;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    try {
+      localStorage.setItem('vehicare_site_theme', currentTheme);
+    } catch (_) {}
+  }
+
+  applyTheme(currentTheme);
+
+  toggleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  segButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.getAttribute('data-set-theme'));
+    });
+  });
+}
 
 function initMobileDrawer() {
   const menuBtn = document.getElementById('menuBtn');
@@ -114,11 +193,14 @@ function initLightbox() {
   }
 
   if (heroFrame) {
-    const triggerHero = () => open(
-      'assets/screenshots/mockup-home.png',
-      'VehiCare Home Dashboard — live vehicle health gauge and instant diagnostic start',
-      heroFrame
-    );
+    const triggerHero = () => {
+      const heroSrc = heroFrame.getAttribute('data-src') || 'assets/screenshots/app/dashboard-light.jpg';
+      open(
+        heroSrc,
+        'VehiCare Home Dashboard — live vehicle health gauge and instant diagnostic start',
+        heroFrame
+      );
+    };
     heroFrame.addEventListener('click', triggerHero);
     heroFrame.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerHero(); }
