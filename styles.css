@@ -1773,6 +1773,10 @@ html[data-theme="dark"] .site-header {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
+html[data-theme="dark"] .pill-orange {
+  color: #FFFFFF;
+}
+
 html[data-theme="dark"] .pill-dark {
   background: #F5F5F7;
   color: #101014;
@@ -1788,14 +1792,66 @@ html[data-theme="dark"] .pill-outline:hover {
   color: var(--ink);
 }
 
-html[data-theme="dark"] .theme-seg-btn.is-active {
-  background: #F5F5F7;
-  color: #101014;
+/* Plans section dark mode contrast */
+html[data-theme="dark"] .section-plans {
+  background: #0E0E12;
+}
+
+html[data-theme="dark"] .plan-box {
+  background: #16161D;
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #F5F5F7;
+}
+
+html[data-theme="dark"] .plan-box .plan-top h3,
+html[data-theme="dark"] .plan-box .price-big {
+  color: #F5F5F7;
+}
+
+html[data-theme="dark"] .plan-box .plan-top p,
+html[data-theme="dark"] .plan-box .plan-points li {
+  color: #B8B8C4;
+}
+
+html[data-theme="dark"] .plan-box .price-note {
+  color: #8E8E9B;
 }
 
 html[data-theme="dark"] .plan-box-dark {
-  background: #1C1C26;
+  background: linear-gradient(160deg, #211B20 0%, #15151C 100%);
+  border: 1px solid rgba(255, 93, 46, 0.55);
+  color: #F5F5F7;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .plan-box-dark .plan-top h3,
+html[data-theme="dark"] .plan-box-dark .price-big {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .plan-box-dark .plan-top p,
+html[data-theme="dark"] .plan-box-dark .price-note {
+  color: #B8B8C4;
+}
+
+html[data-theme="dark"] .plan-box-dark .plan-points li {
+  color: #E8E8EE;
+}
+
+html[data-theme="dark"] .plan-box-dark .plan-price {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* FAQ & Form dark mode contrast */
+html[data-theme="dark"] .faq-toggle::before,
+html[data-theme="dark"] .faq-toggle::after {
+  background: #FFFFFF;
+}
+
+html[data-theme="dark"] .form-feedback {
+  background: rgba(255, 93, 46, 0.12);
   border-color: rgba(255, 93, 46, 0.35);
+  color: #F5F5F7;
 }
 
 html[data-theme="dark"] .mobile-drawer,
@@ -1812,24 +1868,57 @@ html[data-theme="dark"] .field textarea {
   color: #F5F5F7;
 }
 
+/* Topic pile & circular stamps dark mode contrast */
+html[data-theme="dark"] .cap-outline {
+  background: #16161D;
+  color: #F5F5F7;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="dark"] .cap-outline:hover {
+  background: #F5F5F7;
+  color: #101014;
+  border-color: #F5F5F7;
+}
+
 html[data-theme="dark"] .cap-dark {
   background: #23232E;
   color: #F5F5F7;
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="dark"] .cap-dark:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] .cap-orange {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
 }
 
 html[data-theme="dark"] .pile-stamp-dark {
   background: #1F1F29;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
 }
 
 html[data-theme="dark"] .pile-stamp-light {
   background: #16161D;
-  border-color: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
 }
 
 html[data-theme="dark"] .stamp-ring text {
   fill: #F5F5F7;
+}
+
+html[data-theme="dark"] .stamp-ring-light text {
+  fill: #FFFFFF;
+}
+
+html[data-theme="dark"] .pile-stamp-icon {
+  color: #FFFFFF;
 }
 
 html[data-theme="dark"] .stamp-arrow,
@@ -1837,9 +1926,36 @@ html[data-theme="dark"] .pile-stamp-icon-dark {
   color: #F5F5F7;
 }
 
+html[data-theme="dark"] .pile-stamp-accent {
+  color: var(--accent);
+}
+
+/* Footer dark mode contrast */
 html[data-theme="dark"] .site-footer {
   background: #09090C;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F5F5F7;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+html[data-theme="dark"] .footer-note,
+html[data-theme="dark"] .footer-copy-right {
+  color: #A1A1AA;
+}
+
+html[data-theme="dark"] .footer-nav-center a {
+  color: #E4E4E7;
+}
+
+html[data-theme="dark"] .footer-nav-center a:hover {
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .footer-wordmark-row {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .footer-mega {
+  color: #F5F5F7;
 }
 
 @media (max-width: 520px) {
