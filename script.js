@@ -239,6 +239,12 @@ function initDownloadModal() {
 
   function open(trigger) {
     lastTrigger = trigger || document.activeElement;
+    // Close mobile drawer if open so overlays and scroll-lock never conflict
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+      mobileDrawer.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+    }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('drawer-open');
