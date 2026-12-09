@@ -1,7 +1,7 @@
 'use strict';
 
 const APP_CONFIG = {
-  apkDownloadUrl: 'https://github.com/andweigo/VehiCare/releases/latest/download/app-release.apk',
+  apkDownloadUrl: 'https://github.com/andweigo/VehiCare/releases/latest/download/vehicare.apk',
   appVersion: 'v1.0.0'
 };
 

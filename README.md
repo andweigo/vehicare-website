@@ -89,7 +89,7 @@ The APK download URL is centralized in **one single location** in `script.js` (l
 
 ```javascript
 const APP_CONFIG = {
-  apkDownloadUrl: "https://github.com/andweigo/VehiCare/releases/latest/download/app-release.apk",
+  apkDownloadUrl: "https://github.com/andweigo/VehiCare/releases/latest/download/vehicare.apk",
   githubReleasesUrl: "https://github.com/andweigo/VehiCare/releases/latest",
   githubRepoUrl: "https://github.com/andweigo/VehiCare",
   appVersion: "v1.0.0",
@@ -100,7 +100,7 @@ const APP_CONFIG = {
 };
 ```
 
-- **Official Release Download:** Clicking any download button automatically triggers the download of `app-release.apk` (136.3 MB) from the official GitHub Release tag `v1.0.0`.
+- **Official Release Download:** Clicking any download button automatically triggers the download of `vehicare.apk` (136.3 MB) from the official GitHub Release tag `v1.0.0`.
 - **Release Tracking:** Always points to `https://github.com/andweigo/VehiCare/releases/latest`.
 
 ---
